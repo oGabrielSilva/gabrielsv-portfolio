@@ -2,14 +2,16 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth overflow-x-hidden">
 
 <head>
-    @include('partials.head')
-    @stack('styles')
-
+    {{-- @push antes do @include: o head imprime o @stack('jsonld'). --}}
     @push('jsonld')
         <script type="application/ld+json">
         {!! json_encode(app(\App\Services\JsonLdBuilder::class)->forWebsite(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
         </script>
     @endpush
+
+    @include('partials.head')
+    @stack('styles')
+
 </head>
 
 <body class="antialiased text-gray-300 max-w-dvw overflow-x-hidden w-dvw">

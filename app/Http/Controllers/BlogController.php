@@ -93,6 +93,7 @@ class BlogController extends Controller
                 'kind' => 'tag',
                 'name' => $tag->name,
                 'slug' => $tag->slug,
+                'noindex' => $posts->total() < Tag::MIN_POSTS_TO_INDEX,
             ],
             'currentKind' => null,
             'featured' => null,

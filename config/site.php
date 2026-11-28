@@ -4,8 +4,10 @@ return [
     'author' => [
         'name' => 'Gabriel Henrique da Silva',
         'short' => 'Gabriel',
-        'role' => 'Desenvolvedor Fullstack',
-        'bio' => 'Dev fullstack focado em Laravel, performance e SEO. Escrevo sobre o que aprendo.',
+        'short_name' => 'Gabriel Silva',
+        'role' => 'Desenvolvedor Full Stack',
+        'bio' => 'Desenvolvedor full stack (PHP/Laravel, Node/TypeScript, C#/.NET e Rust). Mantenho projetos open source como o Caixa-Preta e o Inspectre e escrevo sobre o que aprendo.',
+        'knows_about' => ['PHP', 'Laravel', 'Node.js', 'TypeScript', 'Vue.js', 'Nuxt', 'C#', '.NET', 'Rust', 'Tauri', 'SEO técnico', 'Performance web'],
         'email' => 'gabriel04gh1.gh@gmail.com',
     ],
 

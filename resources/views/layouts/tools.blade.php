@@ -2,9 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth overflow-x-hidden">
 
 <head>
-    @include('partials.head')
-    @stack('styles')
-
+    {{-- @push antes do @include: o head imprime o @stack('jsonld'). --}}
     @push('jsonld')
         <script type="application/ld+json">
         {!! json_encode(app(\App\Services\JsonLdBuilder::class)->forWebsite(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
@@ -17,12 +15,14 @@
             <script type="application/ld+json">
             {!! json_encode([
                 '@context' => 'https://schema.org',
-                '@type' => 'SoftwareApplication',
+                '@type' => 'WebApplication',
                 'name' => $currentTool['name'],
                 'description' => $currentTool['description'],
-                'url' => route($currentTool['route']),
+                'url' => \App\Support\CanonicalUrl::for(route($currentTool['route'])),
                 'applicationCategory' => 'DeveloperApplication',
                 'operatingSystem' => 'Web',
+                'browserRequirements' => 'Requer JavaScript',
+                'isAccessibleForFree' => true,
                 'inLanguage' => 'pt-BR',
                 'offers' => [
                     '@type' => 'Offer',
@@ -37,6 +37,10 @@
             </script>
         @endif
     @endpush
+
+    @include('partials.head')
+    @stack('styles')
+
 </head>
 
 <body class="antialiased text-gray-300 max-w-dvw overflow-x-hidden w-dvw">

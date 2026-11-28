@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Post;
+use App\Support\CanonicalUrl;
 
 class JsonLdBuilder
 {
@@ -33,16 +34,13 @@ class JsonLdBuilder
             'inLanguage' => 'pt-BR',
             'mainEntityOfPage' => [
                 '@type' => 'WebPage',
-                '@id' => route('blog.show', $post),
+                '@id' => $this->absolute(route('blog.show', $post)),
             ],
             'author' => [
                 '@type' => 'Person',
+                '@id' => $this->personId(),
                 'name' => $author?->name ?? config('site.author.name'),
-                'url' => url('/sobre'),
-                'sameAs' => array_values(array_filter([
-                    config('site.social.github'),
-                    config('site.social.linkedin'),
-                ])),
+                'url' => $this->absolute('/sobre'),
             ],
             'publisher' => [
                 '@type' => 'Organization',
@@ -61,16 +59,9 @@ class JsonLdBuilder
             '@context' => 'https://schema.org',
             '@type' => 'WebSite',
             'name' => config('app.name'),
-            'url' => url('/'),
+            'url' => $this->absolute('/'),
             'inLanguage' => 'pt-BR',
-            'potentialAction' => [
-                '@type' => 'SearchAction',
-                'target' => [
-                    '@type' => 'EntryPoint',
-                    'urlTemplate' => url('/blog?q={search_term_string}'),
-                ],
-                'query-input' => 'required name=search_term_string',
-            ],
+            'author' => ['@id' => $this->personId()],
         ];
     }
 
@@ -79,15 +70,30 @@ class JsonLdBuilder
         return [
             '@context' => 'https://schema.org',
             '@type' => 'Person',
+            '@id' => $this->personId(),
             'name' => config('site.author.name'),
+            'alternateName' => config('site.author.short_name'),
             'jobTitle' => config('site.author.role'),
             'description' => config('site.author.bio'),
-            'url' => url('/sobre'),
-            'sameAs' => array_values(array_filter([
+            'url' => $this->absolute('/sobre'),
+            'image' => $this->absolute('/img/hero-512.jpg'),
+            'knowsAbout' => config('site.author.knows_about', []),
+            'sameAs' => array_values(array_unique(array_filter([
                 config('site.social.github'),
                 config('site.social.linkedin'),
-            ])),
+                ...collect(config('projects', []))->pluck('links.github')->all(),
+            ]))),
         ];
+    }
+
+    private function personId(): string
+    {
+        return $this->absolute('/').'#person';
+    }
+
+    private function absolute(string $url): string
+    {
+        return CanonicalUrl::for($url) ?: rtrim((string) config('app.url'), '/');
     }
 
     public function breadcrumbs(array $items): array

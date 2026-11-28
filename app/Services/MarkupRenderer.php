@@ -17,6 +17,7 @@ class MarkupRenderer
             return (string) $html;
         }
 
+        $html = $this->demoteH1($html);
         $html = $this->normalizeWordPressCodeBlocks($html);
         // Charts saem antes do highlight: um gráfico é um <pre data-chart> e, se
         // passasse pelo highlightCodeBlocks, viraria bloco de código em vez de
@@ -25,6 +26,14 @@ class MarkupRenderer
         $html = $this->highlightCodeBlocks($html);
 
         return $this->renderCallouts($html);
+    }
+
+    /**
+     * O <h1> da página é o título do post; um <h1> no corpo vira <h2>.
+     */
+    private function demoteH1(string $html): string
+    {
+        return preg_replace('#<h1(\s[^>]*)?>(.*?)</h1>#is', '<h2$1>$2</h2>', $html);
     }
 
     /**

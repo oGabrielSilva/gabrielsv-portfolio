@@ -10,6 +10,9 @@
 @endphp
 
 @section('title', $pageTitle)
+@if(! empty($currentTaxonomy['noindex']))
+    @section('robots', 'noindex, follow')
+@endif
 @section('description', $isFiltered
     ? 'Posts marcados com '.$currentTaxonomy['name'].' no blog de Gabriel.'
     : 'Notas, ensaios e estudos visuais sobre desenvolvimento web, Laravel, performance e o que mais aparecer.')

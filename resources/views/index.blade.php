@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('title', 'Desenvolvedor full stack: projetos open source, blog e ferramentas')
+
 @section('content')
     <div class="py-12" data-aos="fade-up" data-aos-delay="200">
         <span class="text-bulma-primary font-medium tracking-wide text-sm mb-4 block uppercase">DESENVOLVEDOR

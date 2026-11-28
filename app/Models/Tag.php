@@ -11,6 +11,9 @@ class Tag extends Model
 {
     use FlushesPageCache;
     use HasFactory;
+    /** Tag com menos posts que isto é página fina: noindex e fora do sitemap. */
+    public const MIN_POSTS_TO_INDEX = 2;
+
     protected $fillable = ['slug', 'name'];
 
     public function getRouteKeyName(): string

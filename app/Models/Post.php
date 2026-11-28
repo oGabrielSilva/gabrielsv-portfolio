@@ -96,6 +96,15 @@ class Post extends Model implements Feedable, HasMedia
         return $query->where('kind', $kind);
     }
 
+    /**
+     * Título é texto puro: entidades coladas no console (ex.: "&lt;table&gt;")
+     * viram o caractere, e o Blade escapa na saída.
+     */
+    public function setTitleAttribute(?string $value): void
+    {
+        $this->attributes['title'] = \App\Support\PlainText::from((string) $value);
+    }
+
     public function setBodyHtmlAttribute(?string $value): void
     {
         $this->attributes['body_html'] = $value;
