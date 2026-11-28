@@ -12,7 +12,7 @@ Domínio em produção: **eu.gabrielsv.com** (Hostinger compartilhada). Admin em
 
 | Camada       | Tecnologia                                                              |
 | ------------ | ----------------------------------------------------------------------- |
-| Backend      | **Laravel 12** (PHP 8.2+, prod em PHP 8.5)                              |
+| Backend      | **Laravel 13** (PHP 8.3+, prod em PHP 8.5)                              |
 | Admin        | **Filament 5** (`/console`)                                             |
 | Frontend     | **Blade** + **Tailwind CSS v4** + **Vanilla JS** (ES modules)           |
 | Build        | **Vite 7** com `laravel-vite-plugin`                                    |
@@ -93,7 +93,7 @@ portfolio/
 - **Services** (`app/Services/`) encapsulam lógica de negócio reutilizável.
 - **TOOLS** é uma constante em `AppServiceProvider` com metadata de cada tool (route, slug, name, icon, color, description). Compartilhada com todas as views via `View::share('toolsList', ...)`.
 - **`$site`** vem de `config('site')` (também compartilhada via `View::share`).
-- **View composers** (`AppServiceProvider::boot`) controlam onde AdSense e GA carregam: `showAds` só em home/blog/tools; `showAnalytics` em todo lugar exceto `/console`.
+- **View composer** `partials.consent` (`AppServiceProvider::boot`) decide quais IDs o banner de consentimento pode carregar: AdSense só em home/blog/tools; GA4 em todo lugar exceto `/console`.
 - **Filament admin** em `/console`. Recursos em `app/Filament/Resources/<Plural>/<Resource>.php` com pastas `Pages/`, `Tables/`, `Schemas/`.
 
 ### Frontend (JS)
@@ -181,8 +181,11 @@ O usuário deploya manualmente via SSH:
 ```bash
 cd ~/domains/eu.gabrielsv.com/laravel && \
   git pull && \
+  composer install --no-dev --optimize-autoloader && \    # quando composer.lock mudar
   php artisan migrate --force && \                # se houver migration
-  php artisan db:seed --class=SitePagesSeeder --force && \   # se necessário
+  php artisan db:seed --class=SitePagesSeeder --force && \   # se necessário (sobrescreve /sobre, /now, /uses, /contato)
+  php artisan db:seed --class=LegalPagesSeeder --force && \  # se necessário (sobrescreve /legal/*)
+  php artisan cache:clear && \                    # descarta o cache de páginas
   php artisan view:clear && \
   php artisan route:clear && \
   php artisan config:cache && \
@@ -191,7 +194,7 @@ cd ~/domains/eu.gabrielsv.com/laravel && \
 ```
 
 **Importante**:
-- Não rodar `composer install` nem `npm install` no servidor — `vendor/` e `public/build/` já vêm do repo.
+- `public/build/` vem do repo (rodar `npm run build` e commitar). `vendor/` **não** está no git: rodar `composer install --no-dev` no servidor quando o `composer.lock` mudar. Nunca `npm install` no servidor.
 - `php artisan storage:link` foi feito uma vez no setup inicial.
 - Para resetar config após mexer no `.env`: `php artisan config:cache`.
 
@@ -207,7 +210,17 @@ cd ~/domains/eu.gabrielsv.com/laravel && \
 
 - AdSense Auto Ads carrega só em `index`, `blog.*`, `tools.*` (view composer em `AppServiceProvider`).
 - GA4 carrega em todo o site público; bloqueado em `filament.*` (admin).
-- Pra adicionar ou remover páginas do escopo, editar `View::composer('partials.adsense', ...)` ou `'partials.google-analytics'`.
+- Nenhum script do Google carrega antes do aceite no banner (Consent Mode v2, modo básico, `resources/js/consent.js`). Pra mudar o escopo, editar `View::composer('partials.consent', ...)`.
+- `/ads.txt` é gerado a partir de `GOOGLE_ADS_CLIENT_ID`.
+
+### Cache de páginas
+
+- `CachePublicPages` guarda o HTML de visitantes anônimos por 10 min (header `X-Page-Cache`). Salvar conteúdo no console, um build novo do Vite ou `php artisan cache:clear` descartam o cache.
+- Falha de conexão com o MySQL vira 503 com `Retry-After` (`App\Support\DatabaseUnavailable`).
+
+### Projetos
+
+- A seção `/projetos` lê só `config/projects.php` (sem banco nem Filament).
 
 ## Problemas Conhecidos / Erros Identificados
 
