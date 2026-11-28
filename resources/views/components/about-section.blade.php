@@ -1,3 +1,4 @@
+@php($postsTotal = \App\Utils\SiteStats::quickStats()['posts_total'])
 <section id="sobre" class="mb-24 scroll-mt-32">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
         <div data-aos="fade-right">
@@ -13,8 +14,8 @@
                     reativas no frontend.
                 </p>
                 <p>
-                    Meu stack principal gira em torno de Laravel, Node.js e Vue/Nuxt, mas também tenho um pé
-                    firme na infraestrutura.
+                    Meu stack principal gira em torno de Laravel, Node.js e Vue/Nuxt. Nos projetos pessoais
+                    também uso C#/.NET e Rust para apps desktop, como o Caixa-Preta e o Inspectre.
                 </p>
                 <p>
                     Quando não estou desenvolvendo ou refatorando código, estou documentando esses
@@ -29,7 +30,7 @@
                 </div>
                 <div class="w-px bg-neutral-700 mx-2"></div>
                 <div class="flex flex-col">
-                    <span class="text-3xl font-bold text-white">15+</span>
+                    <span class="text-3xl font-bold text-white">{{ $postsTotal }}</span>
                     <span class="text-sm text-gray-500">Artigos</span>
                 </div>
             </div>

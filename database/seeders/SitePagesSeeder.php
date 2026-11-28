@@ -21,14 +21,15 @@ class SitePagesSeeder extends Seeder
             [
                 'slug' => 'sobre',
                 'title' => 'Sobre',
-                'subtitle' => 'Dev fullstack focado em Laravel, performance e SEO. Escrevo sobre o que aprendo.',
-                'meta_description' => 'Sobre Gabriel Henrique da Silva. Dev fullstack focado em Laravel, performance e SEO.',
+                'subtitle' => 'Desenvolvedor full stack. Escrevo sobre o que aprendo e publico o que construo.',
+                'meta_description' => 'Sobre Gabriel Henrique da Silva, desenvolvedor full stack: PHP/Laravel, Node/TypeScript, C#/.NET e Rust, projetos open source e blog.',
                 'body_html' => <<<'HTML'
 <h2>O que faço</h2>
-<p>Desenvolvo aplicações web de ponta a ponta. Back-end em <strong>Laravel</strong>, front-end em <strong>Blade + Tailwind + JS vanilla</strong>, infra em Docker. Foco em produto enxuto, performance e SEO técnico.</p>
+<p>Desenvolvo aplicações web de ponta a ponta: back-end em <strong>Laravel</strong> e <strong>Node.js/TypeScript</strong>, front-end em <strong>Vue/Nuxt</strong> ou <strong>Blade + Tailwind</strong>, infra em Docker. Foco em produto enxuto, performance e SEO técnico.</p>
+<p>Fora da web, mantenho apps desktop open source em <strong>C#/.NET</strong> e <strong>Rust</strong>, como o <a href="/projetos/caixa-preta">Caixa-Preta</a> e o <a href="/projetos/inspectre">Inspectre</a>, e bibliotecas no npm. A lista completa está em <a href="/projetos">Projetos</a>.</p>
 
 <h2>Sobre este site</h2>
-<p>Este site é meu portfolio, blog e suíte de ferramentas online. Tudo open-source, sem trackers, sem cookies de terceiros. Você pode ver <a href="/legal/privacidade">a política de privacidade</a> ou <a href="/stats">as estatísticas em tempo real</a>.</p>
+<p>Este site é meu portfolio, blog e suíte de ferramentas online, e o código dele é aberto. Para medir audiência e manter o site no ar, uso o Google Analytics e o Google AdSense, que só são carregados depois do seu consentimento. Veja a <a href="/legal/cookies">política de cookies</a>, a <a href="/legal/privacidade">política de privacidade</a> e <a href="/stats">as estatísticas em tempo real</a>.</p>
 
 <h2>Como me encontrar</h2>
 <p>Os links das minhas redes ficam logo abaixo desta página. Clique em qualquer ícone para abrir.</p>
@@ -50,7 +51,10 @@ HTML,
 
 <h2>Stack que respeito</h2>
 <ul>
-    <li><strong>Laravel</strong>, minha casa. PHP 8.3+, Eloquent, Blade, Filament para admin.</li>
+    <li><strong>Laravel</strong>, minha casa. PHP 8.5, Eloquent, Blade, Filament para admin.</li>
+    <li><strong>Node.js + TypeScript</strong> para APIs, CLIs e bibliotecas no npm (<a href="/projetos/decifra-js">decifra.js</a>, <a href="/projetos/vereda-cli">vereda-cli</a>).</li>
+    <li><strong>Vue 3 / Nuxt + Nuxt UI</strong> para interfaces maiores.</li>
+    <li><strong>C# / .NET 10</strong> para apps Windows (<a href="/projetos/caixa-preta">Caixa-Preta</a>) e <strong>Rust + Tauri</strong> para apps desktop multiplataforma (<a href="/projetos/inspectre">Inspectre</a>).</li>
     <li><strong>Tailwind CSS v4</strong> com design tokens via <code>@theme</code>, zero JS config.</li>
     <li><strong>Vanilla JS</strong> para componentes simples; <strong>Alpine.js</strong> quando precisa de reatividade leve.</li>
     <li><strong>MySQL</strong> em produção, <strong>SQLite</strong> em dev local.</li>
@@ -82,13 +86,14 @@ HTML,
                 'body_html' => <<<'HTML'
 <h2>Construindo</h2>
 <ul>
-    <li>Migrando o blog do WordPress para Laravel + Filament. Série de posts, busca, OG dinâmico, dashboard de stats.</li>
-    <li>Expandindo a suíte de <a href="/tools">ferramentas online</a> para devs brasileiros.</li>
+    <li><a href="/projetos/caixa-preta">Caixa-Preta</a>: monitor de hardware para Windows que grava os sensores à prova de queda de energia e explica cada desligamento inesperado. Versão 1.0 lançada em novembro de 2026.</li>
+    <li>Novas versões do <a href="/projetos/inspectre">Inspectre</a>, do <a href="/projetos/decifra-js">decifra.js</a> e da <a href="/projetos/vereda-cli">vereda-cli</a>.</li>
+    <li>Este site: Laravel 13, seção de <a href="/projetos">projetos</a> e mais <a href="/tools">ferramentas online</a> para devs brasileiros.</li>
 </ul>
 
 <h2>Aprendendo</h2>
 <ul>
-    <li>Filament 5 em profundidade. Workflows de admin, custom actions, widgets.</li>
+    <li>.NET 10 e WebView2 para apps Windows; Rust e Tauri para apps desktop multiplataforma.</li>
     <li>SEO técnico aplicado a sites pequenos: schema.org, OG dinâmico, sitemaps segmentados.</li>
 </ul>
 

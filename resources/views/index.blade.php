@@ -9,13 +9,13 @@
         <h1 class="text-5xl md:text-6xl font-bold text-white mb-0 tracking-tight leading-tight">
             Gabriel Henrique da Silva
         </h1>
-        <h3 class="mb-6 text-5xl md:text-6xl font-bold text-gray-400 tracking-tight leading-tight">
+        <p class="mb-6 text-5xl md:text-6xl font-bold text-gray-400 tracking-tight leading-tight">
             Código limpo. Soluções robustas.
-        </h3>
+        </p>
         <p class="max-w-xl text-gray-400 pb-10 leading-relaxed">
-            Especialista em Desenvolvimento Web com foco em ecossistemas modernos do Node.js e PHP. Uso este espaço
-            para unir o útil ao agradável: compartilhar insights sobre tecnologia e carreira enquanto aprimoro, em
-            público, o Capsulepress, o tema que dá vida a estas páginas.
+            Desenvolvo para a web com PHP/Laravel e Node/TypeScript e, fora dela, apps desktop em C#/.NET e Rust.
+            Aqui ficam meus projetos open source, os artigos que escrevo sobre o que aprendo e uma coleção de
+            ferramentas gratuitas para devs.
         </p>
 
         <div class="flex flex-wrap gap-4">
@@ -24,7 +24,7 @@
                 Ver últimos artigos
                 <i data-lucide="arrow-down" class="w-4 h-4"></i>
             </a>
-            <a href="mailto:help@rota42.com"
+            <a href="{{ route('contact') }}"
                 class="border border-neutral-700 hover:border-gray-500 text-white font-medium py-3 px-6 rounded transition-all bg-neutral-800 transform hover:-translate-y-1">
                 Entrar em contato
             </a>
