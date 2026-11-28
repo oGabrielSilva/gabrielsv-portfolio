@@ -21,6 +21,7 @@ class TrackPageView
         'storage/*',
         'sitemap.xml',
         'robots.txt',
+        'ads.txt',
         'favicon.*',
         'livewire/*',
         'filament/*',

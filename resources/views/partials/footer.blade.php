@@ -128,6 +128,7 @@
                     <li><a href="{{ route('legal.show', 'privacidade') }}" class="text-gray-400 transition-colors hover:text-bulma-primary">Privacidade</a></li>
                     <li><a href="{{ route('legal.show', 'termos') }}" class="text-gray-400 transition-colors hover:text-bulma-primary">Termos</a></li>
                     <li><a href="{{ route('legal.show', 'cookies') }}" class="text-gray-400 transition-colors hover:text-bulma-primary">Cookies</a></li>
+                    <li><button type="button" data-consent-open class="text-gray-400 transition-colors hover:text-bulma-primary">Preferências de cookies</button></li>
                     <li><a href="{{ route('stats') }}" class="text-gray-400 transition-colors hover:text-bulma-primary">Stats</a></li>
                 </ul>
             </div>
@@ -150,3 +151,5 @@
         </div>
     </div>
 </footer>
+
+@include('partials.consent-banner')

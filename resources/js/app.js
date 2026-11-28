@@ -10,6 +10,7 @@ import "./share-copy";
 import "./back-to-top";
 import "./card-link";
 import { renderIcons } from "./lucide-icons";
+import { initConsent } from "./consent";
 
 document.addEventListener("DOMContentLoaded", () => {
     AOS.init({
@@ -20,6 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     renderIcons();
+    initConsent();
 
     const btn = document.getElementById("mobile-menu-btn");
     const menu = document.getElementById("mobile-menu");

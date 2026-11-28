@@ -63,5 +63,4 @@
 @stack('jsonld')
 @stack('extra_head')
 
-@include('partials.google-analytics')
-@include('partials.adsense')
+@include('partials.consent')

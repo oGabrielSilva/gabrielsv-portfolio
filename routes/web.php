@@ -15,6 +15,17 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('index');
 
+// ads.txt do AdSense, gerado a partir de GOOGLE_ADS_CLIENT_ID (ca-pub-… → pub-…).
+Route::get('/ads.txt', function () {
+    $client = (string) config('services.google_ads.client_id');
+    abort_unless(str_starts_with($client, 'ca-pub-'), 404);
+
+    return response('google.com, '.substr($client, 3).", DIRECT, f08c47fec0942fa0\n", 200, [
+        'Content-Type' => 'text/plain; charset=utf-8',
+        'Cache-Control' => 'public, max-age=86400',
+    ]);
+})->name('ads-txt');
+
 // Projetos (dados em config/projects.php)
 Route::get('/projetos', [ProjectsController::class, 'index'])->name('projects.index');
 Route::get('/projetos/{slug}', [ProjectsController::class, 'show'])
