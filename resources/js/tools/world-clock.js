@@ -200,12 +200,12 @@ class WorldClock {
                         <span class="text-lg">${escapeHtml(meta.flag)}</span>
                         <div>
                             <span class="text-white font-medium text-sm">${escapeHtml(meta.name)}</span>
-                            <span class="text-gray-500 text-xs block">${escapeHtml(meta.country)}</span>
+                            <span class="text-gray-400 text-xs block">${escapeHtml(meta.country)}</span>
                         </div>
                     </div>
                     <div class="flex items-center gap-2">
                         <span id="clock-icon-${escapeAttr(slug)}" class="text-sm"></span>
-                        <button class="remove-clock opacity-0 group-hover:opacity-100 text-gray-500 hover:text-red-400 transition-all" data-tz="${escapeAttr(tz)}" aria-label="Remover ${escapeAttr(meta.name)}">
+                        <button class="remove-clock opacity-0 group-hover:opacity-100 text-gray-400 hover:text-red-400 transition-all" data-tz="${escapeAttr(tz)}" aria-label="Remover ${escapeAttr(meta.name)}">
                             <i data-lucide="x" class="w-4 h-4"></i>
                         </button>
                     </div>
@@ -214,7 +214,7 @@ class WorldClock {
                     <span id="clock-time-${escapeAttr(slug)}" class="text-2xl font-bold text-white font-mono">--:--:--</span>
                     <div class="text-right">
                         <span id="clock-date-${escapeAttr(slug)}" class="text-gray-400 text-xs block"></span>
-                        <span class="text-gray-500 text-xs">${escapeHtml(diffStr)}</span>
+                        <span class="text-gray-400 text-xs">${escapeHtml(diffStr)}</span>
                     </div>
                 </div>
             </div>`;
@@ -324,7 +324,7 @@ class WorldClock {
                 <span class="text-lg">${escapeHtml(r.flag)}</span>
                 <div class="min-w-0">
                     <span class="text-white block truncate">${escapeHtml(r.name)}</span>
-                    <span class="text-gray-500 text-xs block truncate">${subtitle}</span>
+                    <span class="text-gray-400 text-xs block truncate">${subtitle}</span>
                 </div>
             </button>`;
         }).join('');

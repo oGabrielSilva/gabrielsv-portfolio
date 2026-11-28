@@ -5,12 +5,12 @@ import{r as S}from"./lucide-BtFdkeTZ.js";import{a as h,e as d}from"./dom-D3ALuqJ
                         <span class="text-lg">${d(a.flag)}</span>
                         <div>
                             <span class="text-white font-medium text-sm">${d(a.name)}</span>
-                            <span class="text-gray-500 text-xs block">${d(a.country)}</span>
+                            <span class="text-gray-400 text-xs block">${d(a.country)}</span>
                         </div>
                     </div>
                     <div class="flex items-center gap-2">
                         <span id="clock-icon-${h(e)}" class="text-sm"></span>
-                        <button class="remove-clock opacity-0 group-hover:opacity-100 text-gray-500 hover:text-red-400 transition-all" data-tz="${h(t)}" aria-label="Remover ${h(a.name)}">
+                        <button class="remove-clock opacity-0 group-hover:opacity-100 text-gray-400 hover:text-red-400 transition-all" data-tz="${h(t)}" aria-label="Remover ${h(a.name)}">
                             <i data-lucide="x" class="w-4 h-4"></i>
                         </button>
                     </div>
@@ -19,13 +19,13 @@ import{r as S}from"./lucide-BtFdkeTZ.js";import{a as h,e as d}from"./dom-D3ALuqJ
                     <span id="clock-time-${h(e)}" class="text-2xl font-bold text-white font-mono">--:--:--</span>
                     <div class="text-right">
                         <span id="clock-date-${h(e)}" class="text-gray-400 text-xs block"></span>
-                        <span class="text-gray-500 text-xs">${d(s)}</span>
+                        <span class="text-gray-400 text-xs">${d(s)}</span>
                     </div>
                 </div>
             </div>`}).join(""),S(this.clocksGrid),this.clocksGrid.querySelectorAll(".remove-clock").forEach(t=>{t.addEventListener("click",()=>this.removeClock(t.dataset.tz))})}tzOffsetMinutes(t){const s=(new Intl.DateTimeFormat("en-US",{timeZone:t,timeZoneName:"shortOffset"}).formatToParts(new Date).find(n=>n.type==="timeZoneName")?.value??"GMT").match(/GMT([+-])(\d{1,2})(?::?(\d{2}))?/);if(!s)return 0;const i=s[1]==="-"?-1:1,r=parseInt(s[2],10),o=s[3]?parseInt(s[3],10):0;return i*(r*60+o)}formatOffsetDiff(t){const a=Intl.DateTimeFormat().resolvedOptions().timeZone,e=this.tzOffsetMinutes(t)-this.tzOffsetMinutes(a),s=e>=0?"+":"-",i=Math.abs(e),r=Math.floor(i/60),o=i%60;return o===0?`${s}${r}h`:`${s}${r}h${String(o).padStart(2,"0")}`}scheduleSearch(){clearTimeout(this.searchTimer);const t=this.citySearch.value.trim();if(!t){this.searchResults.classList.add("hidden");return}this.renderResults(this.searchPopular(t),{remote:!1}),t.length>=2&&(this.searchTimer=setTimeout(()=>this.searchRemote(t),w))}searchPopular(t){const a=t.toLowerCase();return p.filter(e=>!this.activeCities.includes(e.tz)&&(e.name.toLowerCase().includes(a)||e.country.toLowerCase().includes(a))).slice(0,5).map(e=>({name:e.name,country:e.country,flag:e.flag,tz:e.tz,source:"popular"}))}async searchRemote(t){this.searchAbort&&this.searchAbort.abort(),this.searchAbort=new AbortController;try{const a=`${this.searchUrl}?query=${encodeURIComponent(t)}`,s=((await k(a,{signal:this.searchAbort.signal})).results||[]).map(n=>({name:n.name,country:n.country,country_code:n.country_code,lat:n.lat,lon:n.lon,flag:z(n.country_code),source:"remote"})),i=this.searchPopular(t),r=new Set(i.map(n=>`${n.name}|${n.country}`.toLowerCase())),o=[...i,...s.filter(n=>!r.has(`${n.name}|${n.country}`.toLowerCase()))].slice(0,10);this.renderResults(o,{remote:!0})}catch(a){if(a.name==="AbortError")return;a instanceof E&&a.status===429?g("Muitas buscas, tente em alguns segundos",{variant:"error"}):(g("Busca remota indisponível, mostrando lista local",{variant:"info"}),console.error("World clock search failed:",a))}}renderResults(t,{remote:a}){if(t.length===0){this.searchResults.classList.add("hidden");return}this.searchResults.innerHTML=t.map((e,s)=>{const i=e.source==="remote"?`${d(e.country||"")}`:`${d(e.country)}`;return`<button class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-neutral-700 transition-colors text-sm" data-idx="${s}">
                 <span class="text-lg">${d(e.flag)}</span>
                 <div class="min-w-0">
                     <span class="text-white block truncate">${d(e.name)}</span>
-                    <span class="text-gray-500 text-xs block truncate">${i}</span>
+                    <span class="text-gray-400 text-xs block truncate">${i}</span>
                 </div>
             </button>`}).join(""),this.searchResults.classList.remove("hidden"),this.searchResults.querySelectorAll("button").forEach(e=>{e.addEventListener("click",async()=>{const s=parseInt(e.dataset.idx,10),i=t[s];await this.addFromResult(i),this.citySearch.value="",this.searchResults.classList.add("hidden")})})}async addFromResult(t){let a;if(t.source==="popular")a=t.tz;else try{const{default:e}=await x(async()=>{const{default:s}=await import("./tz-DcM5EcH9.js").then(i=>i.t);return{default:s}},__vite__mapDeps([0,1]));a=e(t.lat,t.lon)}catch(e){g("Não foi possível identificar o fuso dessa cidade",{variant:"error"}),console.error("tz-lookup failed:",e);return}if(this.activeCities.includes(a)){g("Esse fuso já está na lista",{variant:"info"});return}this.cityMeta[a]={name:t.name,country:t.country||"",flag:t.flag||"🌍"},this.activeCities.push(a),this.saveState(),this.renderClocks(),this.updateAll()}removeClock(t){this.activeCities=this.activeCities.filter(a=>a!==t),delete this.cityMeta[t],this.saveState(),this.renderClocks(),this.updateAll()}slugify(t){return t.replace(/[^a-zA-Z0-9]/g,"-").toLowerCase()}}document.addEventListener("DOMContentLoaded",()=>{const c=document.querySelector('[data-tool="world-clock"]');c&&new L(c)});

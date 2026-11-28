@@ -30,7 +30,7 @@
             <div>
                 <label for="wa-message" class="block text-sm font-medium text-gray-300 mb-2">
                     Mensagem (opcional)
-                    <span class="text-gray-500 font-normal">— quebras de linha são preservadas</span>
+                    <span class="text-gray-400 font-normal">— quebras de linha são preservadas</span>
                 </label>
                 <textarea id="wa-message" rows="4" placeholder="Olá! Vi seu site e gostaria de saber mais sobre..."
                     class="w-full py-3 px-4 rounded-lg border border-neutral-600 bg-neutral-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-bulma-primary focus:border-transparent transition-all text-sm"></textarea>

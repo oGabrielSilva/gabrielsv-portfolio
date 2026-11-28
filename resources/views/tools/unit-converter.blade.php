@@ -34,7 +34,7 @@
                         </div>
                     </div>
                 </div>
-                <span class="text-sm text-gray-500">px (padrão dos browsers é 16px)</span>
+                <span class="text-sm text-gray-400">px (padrão dos browsers é 16px)</span>
             </div>
         </div>
 
@@ -52,7 +52,7 @@
             @foreach($units as $key => $label)
                 <div class="bg-neutral-800/50 border border-neutral-700/50 rounded-xl p-4">
                     <label class="block text-xs font-medium text-bulma-primary uppercase tracking-wider mb-2">{{ $label }} ({{ $key === 'percent' ? '%' : $key }})</label>
-                    <input type="number" data-unit="{{ $key }}" step="any"
+                    <input type="number" data-unit="{{ $key }}" aria-label="Valor em {{ $key === 'percent' ? '%' : $key }}" step="any"
                         class="unit-input w-full py-2 px-3 rounded-lg border border-neutral-600 bg-neutral-700 text-white focus:outline-none focus:ring-2 focus:ring-bulma-primary transition-all font-mono">
                 </div>
             @endforeach

@@ -17,6 +17,7 @@
 </head>
 
 <body class="antialiased text-gray-300 max-w-dvw overflow-x-hidden w-dvw">
+    @include('partials.skip-link', ['target' => 'top'])
 
     <header>
         <nav class="w-dvw py-4 sm:py-6 fixed top-0 z-50 bg-neutral-900/90 backdrop-blur-md border-b border-white/5">
@@ -49,7 +50,7 @@
                         aria-label="Abrir busca">
                         <i data-lucide="search" class="size-3"></i>
                         <span class="hidden lg:inline">Buscar</span>
-                        <kbd class="hidden font-mono text-[10px] text-gray-600 lg:inline">⌘K</kbd>
+                        <kbd class="hidden font-mono text-[10px] text-gray-400 lg:inline">⌘K</kbd>
                     </button>
                 </div>
 

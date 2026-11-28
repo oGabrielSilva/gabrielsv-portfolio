@@ -27,7 +27,7 @@
             </div>
 
             {{-- Field labels --}}
-            <div class="grid grid-cols-5 gap-2 mt-4 text-center text-xs text-gray-500">
+            <div class="grid grid-cols-5 gap-2 mt-4 text-center text-xs text-gray-400">
                 <span>Minuto</span>
                 <span>Hora</span>
                 <span>Dia (mês)</span>
@@ -83,22 +83,22 @@
                             <tr class="border-b border-neutral-700/50">
                                 <td class="py-2 pr-4 font-mono text-bulma-primary">*</td>
                                 <td class="py-2 pr-4">Qualquer valor</td>
-                                <td class="py-2 font-mono text-gray-500">* (todo minuto)</td>
+                                <td class="py-2 font-mono text-gray-400">* (todo minuto)</td>
                             </tr>
                             <tr class="border-b border-neutral-700/50">
                                 <td class="py-2 pr-4 font-mono text-bulma-primary">,</td>
                                 <td class="py-2 pr-4">Lista de valores</td>
-                                <td class="py-2 font-mono text-gray-500">1,3,5</td>
+                                <td class="py-2 font-mono text-gray-400">1,3,5</td>
                             </tr>
                             <tr class="border-b border-neutral-700/50">
                                 <td class="py-2 pr-4 font-mono text-bulma-primary">-</td>
                                 <td class="py-2 pr-4">Intervalo</td>
-                                <td class="py-2 font-mono text-gray-500">1-5 (de 1 a 5)</td>
+                                <td class="py-2 font-mono text-gray-400">1-5 (de 1 a 5)</td>
                             </tr>
                             <tr>
                                 <td class="py-2 pr-4 font-mono text-bulma-primary">*/n</td>
                                 <td class="py-2 pr-4">A cada N</td>
-                                <td class="py-2 font-mono text-gray-500">*/15 (a cada 15)</td>
+                                <td class="py-2 font-mono text-gray-400">*/15 (a cada 15)</td>
                             </tr>
                         </tbody>
                     </table>

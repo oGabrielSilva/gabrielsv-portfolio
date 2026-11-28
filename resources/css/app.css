@@ -452,3 +452,24 @@ pre::-webkit-scrollbar-thumb:hover,
     height: clamp(260px, 40vw, 360px);
 }
 
+
+/* Quem pede menos movimento no sistema não vê animações de entrada,
+   rolagem suave nem transições longas. O AOS também é desligado no app.js. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    [data-aos] {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

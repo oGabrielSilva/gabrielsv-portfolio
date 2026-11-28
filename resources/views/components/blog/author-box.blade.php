@@ -28,7 +28,7 @@
 
         <div class="flex-1 space-y-2">
             <p class="text-xs uppercase tracking-wide text-bulma-primary">Escrito por</p>
-            <h3 class="text-lg font-semibold text-white">{{ $name }}</h3>
+            <h2 class="text-lg font-semibold text-white">{{ $name }}</h2>
             @if($bio)
                 <p class="text-sm leading-relaxed text-gray-400">{{ $bio }}</p>
             @endif
@@ -38,7 +38,7 @@
                     <a
                         href="{{ $social[$key] }}"
                         @if($key !== 'email') target="_blank" rel="noopener me" @endif
-                        class="text-gray-500 transition-colors {{ $meta['hover'] }}"
+                        class="text-gray-400 transition-colors {{ $meta['hover'] }}"
                         aria-label="{{ $meta['label'] }}"
                         title="{{ $meta['label'] }}"
                     >

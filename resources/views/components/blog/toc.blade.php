@@ -3,7 +3,7 @@
 @if(count($toc) >= 2)
     <aside class="toc lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
         <details class="group rounded-xl border border-neutral-800 bg-neutral-900/40 p-4 lg:border-0 lg:bg-transparent lg:p-0" open>
-            <summary class="flex cursor-pointer items-center justify-between text-xs font-semibold uppercase tracking-wide text-gray-500 lg:cursor-default lg:pointer-events-none">
+            <summary class="flex cursor-pointer items-center justify-between text-xs font-semibold uppercase tracking-wide text-gray-400 lg:cursor-default lg:pointer-events-none">
                 <span class="flex items-center gap-2">
                     <i data-lucide="list" class="size-3.5"></i>
                     Nesta página

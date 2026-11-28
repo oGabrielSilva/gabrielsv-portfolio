@@ -131,7 +131,7 @@ class CpfCnpjTool {
             <div class="flex items-center gap-2 group">
                 <code class="flex-1 py-2 px-3 bg-neutral-900 rounded-lg text-xs sm:text-sm text-gray-300 font-mono break-all result-item">${escapeHtml(value)}</code>
                 <button type="button"
-                    class="copy-btn p-2 text-gray-500 hover:text-bulma-primary transition-colors"
+                    class="copy-btn p-2 text-gray-400 hover:text-bulma-primary transition-colors"
                     data-value="${escapeAttr(value)}" title="Copiar">
                     <i data-lucide="copy" class="w-4 h-4"></i>
                 </button>

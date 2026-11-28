@@ -31,7 +31,7 @@
                             </p>
                         </div>
                         <div
-                            class="shrink-0 text-gray-600 group-hover:text-{{ $tool['color'] }} transition-colors hidden sm:block">
+                            class="shrink-0 text-gray-400 group-hover:text-{{ $tool['color'] }} transition-colors hidden sm:block">
                             <i data-lucide="arrow-right" class="w-5 h-5"></i>
                         </div>
                     </div>

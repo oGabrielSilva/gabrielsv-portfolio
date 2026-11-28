@@ -91,13 +91,13 @@
                         </button>
                     </div>
                     <div class="relative">
-                        <input type="text" id="slug-output" readonly
+                        <input type="text" id="slug-output" aria-label="Slug gerado" readonly
                             class="w-full py-3 px-4 rounded-lg border border-neutral-600 bg-neutral-900 text-gray-300 focus:outline-none font-mono text-sm">
                     </div>
                 </div>
 
                 {{-- Character count --}}
-                <div class="flex justify-between text-xs text-gray-500">
+                <div class="flex justify-between text-xs text-gray-400">
                     <span>Caracteres: <span id="char-count">0</span></span>
                     <span>Tamanho do slug: <span id="slug-length">0</span></span>
                 </div>

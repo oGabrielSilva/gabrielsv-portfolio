@@ -392,7 +392,7 @@ self.addEventListener('message', async (e) => {
                     <div class="flex flex-wrap gap-2 mb-2">
                         <div class="min-w-0 flex-1 basis-full sm:basis-auto">
                             <h3 class="text-white text-sm sm:text-base font-medium break-all">${y}</h3>
-                            <p class="text-xs sm:text-sm text-gray-500">
+                            <p class="text-xs sm:text-sm text-gray-400">
                                 Original: ${this.formatSize(K.file.size)}
                             </p>
                         </div>

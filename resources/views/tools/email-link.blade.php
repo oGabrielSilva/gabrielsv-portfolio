@@ -16,7 +16,7 @@
         <div class="bg-neutral-800/50 border border-neutral-700/50 rounded-xl p-4 sm:p-6 space-y-4">
             <div>
                 <label for="em-to" class="block text-sm font-medium text-gray-300 mb-2">
-                    Para <span class="text-gray-500 font-normal">— separe vários por vírgula</span>
+                    Para <span class="text-gray-400 font-normal">— separe vários por vírgula</span>
                 </label>
                 <input type="text" id="em-to" placeholder="contato@exemplo.com, vendas@exemplo.com" inputmode="email"
                     class="w-full py-3 px-4 rounded-lg border border-neutral-600 bg-neutral-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-bulma-primary focus:border-transparent transition-all font-mono text-sm">
@@ -43,7 +43,7 @@
 
             <div>
                 <label for="em-body" class="block text-sm font-medium text-gray-300 mb-2">
-                    Corpo <span class="text-gray-500 font-normal">— quebras de linha preservadas</span>
+                    Corpo <span class="text-gray-400 font-normal">— quebras de linha preservadas</span>
                 </label>
                 <textarea id="em-body" rows="5" placeholder="Olá, gostaria de mais informações sobre..."
                     class="w-full py-3 px-4 rounded-lg border border-neutral-600 bg-neutral-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-bulma-primary focus:border-transparent transition-all text-sm"></textarea>

@@ -24,15 +24,15 @@
                 <span id="local-time" class="text-3xl sm:text-4xl font-bold text-white font-mono">--:--:--</span>
                 <span id="local-date" class="text-gray-400 text-sm mb-1"></span>
             </div>
-            <span id="local-timezone" class="text-gray-500 text-xs mt-1 block"></span>
+            <span id="local-timezone" class="text-gray-400 text-xs mt-1 block"></span>
         </div>
 
         {{-- Buscar cidade --}}
         <div class="relative">
             <div class="flex gap-2">
                 <div class="relative flex-1">
-                    <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"></i>
-                    <input type="text" id="city-search"
+                    <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></i>
+                    <input type="text" id="city-search" aria-label="Buscar cidade"
                         class="w-full py-3 pl-10 pr-4 rounded-lg border border-neutral-600 bg-neutral-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-bulma-primary focus:border-transparent transition-all"
                         placeholder="Buscar cidade..." autocomplete="off">
                 </div>

@@ -15,6 +15,7 @@
 </head>
 
 <body class="antialiased text-gray-300 max-w-dvw overflow-x-hidden w-dvw">
+    @include('partials.skip-link', ['target' => 'top'])
     <header>
         <nav class="w-dvw py-3 sm:py-4 fixed top-0 z-50 bg-neutral-900/90 backdrop-blur-md border-b border-white/5">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 flex justify-between items-center">
@@ -24,13 +25,13 @@
                         class="shrink-0 text-xl font-bold text-white tracking-tight hover:text-bulma-primary transition-colors">
                         <x-site-logo class="w-7 h-7 sm:w-8 sm:h-8 inline-block" />
                     </a>
-                    <span class="text-gray-600 hidden sm:inline">/</span>
+                    <span class="text-gray-400 hidden sm:inline">/</span>
                     <a href="{{ route('blog.index') }}"
                         class="hidden sm:inline text-sm font-medium text-gray-400 hover:text-white transition-colors">
                         Blog
                     </a>
                     @hasSection('post_title')
-                        <span class="text-gray-600 hidden sm:inline">/</span>
+                        <span class="text-gray-400 hidden sm:inline">/</span>
                         <span class="text-sm font-medium text-white truncate hidden sm:inline">@yield('post_title')</span>
                     @endif
                 </div>
@@ -67,14 +68,14 @@
                         aria-label="Abrir busca">
                         <i data-lucide="search" class="size-3"></i>
                         <span class="hidden lg:inline">Buscar</span>
-                        <kbd class="hidden font-mono text-[10px] text-gray-600 lg:inline">⌘K</kbd>
+                        <kbd class="hidden font-mono text-[10px] text-gray-400 lg:inline">⌘K</kbd>
                     </button>
                 </div>
 
                 {{-- Mobile menu button --}}
                 <button id="mobile-menu-btn" type="button"
                     class="md:hidden p-2 w-10 h-10 flex items-center justify-center rounded-md text-gray-400 hover:text-white hover:bg-gray-700/50 transition-all"
-                    aria-controls="mobile-menu" aria-expanded="false">
+                    aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu principal">
                     <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M3 4H21V6H3V4ZM3 11H21V13H3V11ZM3 18H21V20H3V18Z"></path>
                     </svg>

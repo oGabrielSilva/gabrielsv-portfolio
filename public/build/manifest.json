@@ -32,7 +32,7 @@
     ]
   },
   "resources/css/app.css": {
-    "file": "assets/app-CA-u_72Q.css",
+    "file": "assets/app-DmYsuiwM.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -41,7 +41,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-DigWmqid.js",
+    "file": "assets/app-DkiMVYxK.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -94,7 +94,7 @@
     ]
   },
   "resources/js/tools/cpf-cnpj.js": {
-    "file": "assets/cpf-cnpj-ChiHl-fs.js",
+    "file": "assets/cpf-cnpj-KGWCKam7.js",
     "name": "cpf-cnpj",
     "src": "resources/js/tools/cpf-cnpj.js",
     "isEntry": true,
@@ -106,7 +106,7 @@
     ]
   },
   "resources/js/tools/cron.js": {
-    "file": "assets/cron-DEne0D-q.js",
+    "file": "assets/cron-Darzz7zn.js",
     "name": "cron",
     "src": "resources/js/tools/cron.js",
     "isEntry": true
@@ -132,7 +132,7 @@
     ]
   },
   "resources/js/tools/image-compressor.js": {
-    "file": "assets/image-compressor-9jXgklFV.js",
+    "file": "assets/image-compressor-B4Wxkit3.js",
     "name": "image-compressor",
     "src": "resources/js/tools/image-compressor.js",
     "isEntry": true,
@@ -171,7 +171,7 @@
     ]
   },
   "resources/js/tools/markdown.js": {
-    "file": "assets/markdown-CbZtepFI.js",
+    "file": "assets/markdown-oGmo7K0U.js",
     "name": "markdown",
     "src": "resources/js/tools/markdown.js",
     "isEntry": true,
@@ -181,7 +181,7 @@
     ]
   },
   "resources/js/tools/password-generator.js": {
-    "file": "assets/password-generator-DblTjNyJ.js",
+    "file": "assets/password-generator-D9XK08Y_.js",
     "name": "password-generator",
     "src": "resources/js/tools/password-generator.js",
     "isEntry": true,
@@ -230,7 +230,7 @@
     "isEntry": true
   },
   "resources/js/tools/uuid-generator.js": {
-    "file": "assets/uuid-generator-BfexD64h.js",
+    "file": "assets/uuid-generator-CDVxdb6b.js",
     "name": "uuid-generator",
     "src": "resources/js/tools/uuid-generator.js",
     "isEntry": true,
@@ -253,7 +253,7 @@
     ]
   },
   "resources/js/tools/world-clock.js": {
-    "file": "assets/world-clock-byJFLpwG.js",
+    "file": "assets/world-clock-BTqNDbIW.js",
     "name": "world-clock",
     "src": "resources/js/tools/world-clock.js",
     "isEntry": true,

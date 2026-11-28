@@ -20,7 +20,7 @@
                     <i data-lucide="cloud-upload" class="w-6 h-6 sm:w-8 sm:h-8 text-gray-400"></i>
                 </div>
                 <p class="text-base sm:text-lg font-medium text-white mb-2 text-center">Arraste imagens ou clique para selecionar</p>
-                <p class="text-xs sm:text-sm text-gray-500 text-center">PNG, JPG ou WebP - Múltiplos arquivos - Máximo 20MB cada</p>
+                <p class="text-xs sm:text-sm text-gray-400 text-center">PNG, JPG ou WebP - Múltiplos arquivos - Máximo 20MB cada</p>
                 <input type="file" id="file-input" class="hidden" accept="image/png,image/jpeg,image/webp" multiple>
             </label>
         </div>
@@ -36,9 +36,9 @@
                         <label class="text-sm font-medium text-gray-300">Qualidade</label>
                         <span class="text-sm text-bulma-primary" id="quality-value">80%</span>
                     </div>
-                    <input type="range" id="quality" value="80" min="10" max="100" step="5"
+                    <input type="range" id="quality" aria-label="Qualidade da compressão" value="80" min="10" max="100" step="5"
                         class="w-full h-2 bg-neutral-700 rounded-lg appearance-none cursor-pointer accent-bulma-primary">
-                    <div class="flex justify-between text-xs text-gray-500 mt-1">
+                    <div class="flex justify-between text-xs text-gray-400 mt-1">
                         <span>Menor</span>
                         <span>Maior</span>
                     </div>
@@ -138,17 +138,17 @@
             <div class="bg-neutral-800/30 border border-neutral-700/30 rounded-xl p-4 text-center">
                 <i data-lucide="lock" class="w-5 h-5 sm:w-6 sm:h-6 text-bulma-primary mx-auto mb-2"></i>
                 <h3 class="font-medium text-white text-sm sm:text-base mb-1">100% Privado</h3>
-                <p class="text-xs sm:text-sm text-gray-500">Processamento local no navegador</p>
+                <p class="text-xs sm:text-sm text-gray-400">Processamento local no navegador</p>
             </div>
             <div class="bg-neutral-800/30 border border-neutral-700/30 rounded-xl p-4 text-center">
                 <i data-lucide="zap" class="w-5 h-5 sm:w-6 sm:h-6 text-bulma-primary mx-auto mb-2"></i>
                 <h3 class="font-medium text-white text-sm sm:text-base mb-1">Múltiplos Formatos</h3>
-                <p class="text-xs sm:text-sm text-gray-500">JPEG, WebP e PNG simultâneos</p>
+                <p class="text-xs sm:text-sm text-gray-400">JPEG, WebP e PNG simultâneos</p>
             </div>
             <div class="bg-neutral-800/30 border border-neutral-700/30 rounded-xl p-4 text-center">
                 <i data-lucide="infinity" class="w-5 h-5 sm:w-6 sm:h-6 text-bulma-primary mx-auto mb-2"></i>
                 <h3 class="font-medium text-white text-sm sm:text-base mb-1">Ilimitado</h3>
-                <p class="text-xs sm:text-sm text-gray-500">Sem limites de uso</p>
+                <p class="text-xs sm:text-sm text-gray-400">Sem limites de uso</p>
             </div>
         </div>
     </div>

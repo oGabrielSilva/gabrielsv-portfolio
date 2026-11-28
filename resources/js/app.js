@@ -14,6 +14,8 @@ import { initConsent } from "./consent";
 
 document.addEventListener("DOMContentLoaded", () => {
     AOS.init({
+        // Sem animação de entrada para quem pede menos movimento.
+        disable: () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
         once: true,
         offset: 50,
         duration: 800,

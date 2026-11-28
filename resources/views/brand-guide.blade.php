@@ -122,7 +122,7 @@
                                     <span class="text-white font-medium">Primary</span>
                                     <span class="text-bulma-primary font-mono text-sm">#00d1b2</span>
                                 </div>
-                                <p class="text-gray-500 text-xs">CTAs, Destaques</p>
+                                <p class="text-gray-400 text-xs">CTAs, Destaques</p>
                             </div>
                         </div>
                         <div class="flex items-center gap-4">
@@ -168,7 +168,7 @@
                         </div>
                         <div class="flex items-center gap-3">
                             <div class="w-8 h-8 rounded bg-[#6b7280]"></div>
-                            <span class="text-gray-500 text-sm">text-muted</span>
+                            <span class="text-gray-400 text-sm">text-muted</span>
                             <span class="text-gray-400 font-mono text-xs ml-auto">#6b7280</span>
                         </div>
                     </div>
@@ -177,7 +177,7 @@
                 {{-- Light Mode --}}
                 <div class="bg-white p-6 rounded-2xl border border-gray-200 relative">
                     <div
-                        class="absolute top-0 right-0 bg-gray-100 px-3 py-1 text-xs font-bold text-gray-500 rounded-bl-lg rounded-tr-xl border-l border-b border-gray-200">
+                        class="absolute top-0 right-0 bg-gray-100 px-3 py-1 text-xs font-bold text-gray-400 rounded-bl-lg rounded-tr-xl border-l border-b border-gray-200">
                         LIGHT MODE
                     </div>
 
@@ -250,22 +250,22 @@
                 <div class="bg-neutral-800 p-4 rounded-lg border border-neutral-700 text-center">
                     <div class="h-12 w-full bg-blue-500 rounded mb-2"></div>
                     <span class="text-sm font-bold text-white block">Blue</span>
-                    <span class="text-xs font-mono text-gray-500">#3b82f6</span>
+                    <span class="text-xs font-mono text-gray-400">#3b82f6</span>
                 </div>
                 <div class="bg-neutral-800 p-4 rounded-lg border border-neutral-700 text-center">
                     <div class="h-12 w-full bg-sky-400 rounded mb-2"></div>
                     <span class="text-sm font-bold text-white block">Sky</span>
-                    <span class="text-xs font-mono text-gray-500">#38bdf8</span>
+                    <span class="text-xs font-mono text-gray-400">#38bdf8</span>
                 </div>
                 <div class="bg-neutral-800 p-4 rounded-lg border border-neutral-700 text-center">
                     <div class="h-12 w-full bg-orange-400 rounded mb-2"></div>
                     <span class="text-sm font-bold text-white block">Orange</span>
-                    <span class="text-xs font-mono text-gray-500">#fb923c</span>
+                    <span class="text-xs font-mono text-gray-400">#fb923c</span>
                 </div>
                 <div class="bg-neutral-800 p-4 rounded-lg border border-neutral-700 text-center">
                     <div class="h-12 w-full bg-emerald-400 rounded mb-2"></div>
                     <span class="text-sm font-bold text-white block">Emerald</span>
-                    <span class="text-xs font-mono text-gray-500">#34d399</span>
+                    <span class="text-xs font-mono text-gray-400">#34d399</span>
                 </div>
             </div>
         </section>
@@ -281,40 +281,40 @@
                     <span class="text-6xl font-bold text-white">Aa</span>
                     <div>
                         <h3 class="text-2xl font-bold text-white">Google Sans Flex</h3>
-                        <p class="text-gray-500">Fallback: Inter, Instrument Sans, system-ui</p>
+                        <p class="text-gray-400">Fallback: Inter, Instrument Sans, system-ui</p>
                     </div>
                 </div>
 
                 <div class="space-y-8">
                     <div class="grid grid-cols-12 gap-4 items-baseline">
-                        <div class="col-span-3 text-gray-500 text-sm font-mono">H1 / 700 / 48-60px</div>
+                        <div class="col-span-3 text-gray-400 text-sm font-mono">H1 / 700 / 48-60px</div>
                         <div class="col-span-9">
                             <span class="text-5xl font-bold text-white leading-tight">The quick brown fox</span>
                         </div>
                     </div>
                     <div class="grid grid-cols-12 gap-4 items-baseline">
-                        <div class="col-span-3 text-gray-500 text-sm font-mono">H2 / 700 / 30-36px</div>
+                        <div class="col-span-3 text-gray-400 text-sm font-mono">H2 / 700 / 30-36px</div>
                         <div class="col-span-9">
                             <span class="text-3xl font-bold text-white">Jumps over the lazy dog</span>
                         </div>
                     </div>
                     <div class="grid grid-cols-12 gap-4 items-baseline">
-                        <div class="col-span-3 text-gray-500 text-sm font-mono">H3 / 700 / 18-20px</div>
+                        <div class="col-span-3 text-gray-400 text-sm font-mono">H3 / 700 / 18-20px</div>
                         <div class="col-span-9">
                             <span class="text-xl font-bold text-white">Pack my box with five dozen liquor jugs</span>
                         </div>
                     </div>
                     <div class="grid grid-cols-12 gap-4 items-baseline">
-                        <div class="col-span-3 text-gray-500 text-sm font-mono">Body / 400 / 14-16px</div>
+                        <div class="col-span-3 text-gray-400 text-sm font-mono">Body / 400 / 14-16px</div>
                         <div class="col-span-9">
                             <p class="text-base text-gray-400 leading-relaxed">Lorem ipsum dolor sit amet, consectetur
                                 adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
                         </div>
                     </div>
                     <div class="grid grid-cols-12 gap-4 items-baseline">
-                        <div class="col-span-3 text-gray-500 text-sm font-mono">Small / 500 / 12px</div>
+                        <div class="col-span-3 text-gray-400 text-sm font-mono">Small / 500 / 12px</div>
                         <div class="col-span-9">
-                            <p class="text-xs font-medium text-gray-500 tracking-wide uppercase">Labels, metadados e
+                            <p class="text-xs font-medium text-gray-400 tracking-wide uppercase">Labels, metadados e
                                 informações auxiliares</p>
                         </div>
                     </div>
@@ -331,14 +331,14 @@
             <div class="grid grid-cols-2 gap-8">
                 {{-- Espaçamento --}}
                 <div class="bg-neutral-800 border border-neutral-700 rounded-xl p-6">
-                    <h3 class="font-bold text-white mb-4">Espaçamento <span class="text-gray-500 font-normal text-sm">(base:
+                    <h3 class="font-bold text-white mb-4">Espaçamento <span class="text-gray-400 font-normal text-sm">(base:
                             4px)</span></h3>
                     <div class="space-y-3">
                         @foreach([['xs', '4px', 'w-1'], ['sm', '8px', 'w-2'], ['md', '16px', 'w-4'], ['lg', '24px', 'w-6'], ['xl', '32px', 'w-8'], ['2xl', '48px', 'w-12'], ['3xl', '64px', 'w-16'], ['4xl', '96px', 'w-24']] as $space)
                             <div class="flex items-center gap-4">
-                                <span class="w-8 text-sm font-mono text-gray-500">{{ $space[0] }}</span>
+                                <span class="w-8 text-sm font-mono text-gray-400">{{ $space[0] }}</span>
                                 <div class="h-4 bg-bulma-primary/30 border border-bulma-primary/50 {{ $space[2] }}"></div>
-                                <span class="text-xs text-gray-500">{{ $space[1] }}</span>
+                                <span class="text-xs text-gray-400">{{ $space[1] }}</span>
                             </div>
                         @endforeach
                     </div>
@@ -351,22 +351,22 @@
                         <div
                             class="w-20 h-20 bg-neutral-900 border border-neutral-700 flex items-center justify-center flex-col rounded text-bulma-primary font-bold text-sm">
                             sm
-                            <span class="text-[10px] font-normal text-gray-500">4px</span>
+                            <span class="text-[10px] font-normal text-gray-400">4px</span>
                         </div>
                         <div
                             class="w-20 h-20 bg-neutral-900 border border-neutral-700 flex items-center justify-center flex-col rounded-lg text-bulma-primary font-bold text-sm">
                             md
-                            <span class="text-[10px] font-normal text-gray-500">8px</span>
+                            <span class="text-[10px] font-normal text-gray-400">8px</span>
                         </div>
                         <div
                             class="w-20 h-20 bg-neutral-900 border border-neutral-700 flex items-center justify-center flex-col rounded-xl text-bulma-primary font-bold text-sm">
                             lg
-                            <span class="text-[10px] font-normal text-gray-500">12px</span>
+                            <span class="text-[10px] font-normal text-gray-400">12px</span>
                         </div>
                         <div
                             class="w-20 h-20 bg-neutral-900 border border-neutral-700 flex items-center justify-center flex-col rounded-full text-bulma-primary font-bold text-sm">
                             full
-                            <span class="text-[10px] font-normal text-gray-500">9999px</span>
+                            <span class="text-[10px] font-normal text-gray-400">9999px</span>
                         </div>
                     </div>
                 </div>
@@ -382,37 +382,37 @@
             <div class="grid grid-cols-2 gap-8">
                 {{-- Dark Mode --}}
                 <div class="bg-neutral-800 border border-neutral-700 rounded-xl p-6">
-                    <h3 class="font-bold mb-6 text-sm text-gray-500 uppercase tracking-wider">Dark Mode</h3>
+                    <h3 class="font-bold mb-6 text-sm text-gray-400 uppercase tracking-wider">Dark Mode</h3>
                     <div class="space-y-6">
                         <div>
                             <div class="w-full h-24 bg-neutral-900 rounded-lg mb-3"
                                 style="box-shadow: 0 10px 40px -10px rgba(0, 209, 178, 0.15);"></div>
                             <p class="text-sm font-mono text-gray-400">shadow-card</p>
-                            <p class="text-xs text-gray-500">0 10px 40px -10px rgba(0, 209, 178, 0.15)</p>
+                            <p class="text-xs text-gray-400">0 10px 40px -10px rgba(0, 209, 178, 0.15)</p>
                         </div>
                         <div>
                             <div class="w-full h-24 bg-neutral-900 rounded-lg mb-3"
                                 style="box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);"></div>
                             <p class="text-sm font-mono text-gray-400">shadow-elevated</p>
-                            <p class="text-xs text-gray-500">0 4px 20px rgba(0, 0, 0, 0.4)</p>
+                            <p class="text-xs text-gray-400">0 4px 20px rgba(0, 0, 0, 0.4)</p>
                         </div>
                     </div>
                 </div>
 
                 {{-- Light Mode --}}
                 <div class="bg-white border border-gray-200 rounded-xl p-6">
-                    <h3 class="font-bold mb-6 text-sm text-gray-500 uppercase tracking-wider">Light Mode</h3>
+                    <h3 class="font-bold mb-6 text-sm text-gray-400 uppercase tracking-wider">Light Mode</h3>
                     <div class="space-y-6">
                         <div>
                             <div class="w-full h-24 bg-gray-50 rounded-lg mb-3"
                                 style="box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);"></div>
-                            <p class="text-sm font-mono text-gray-500">shadow-card</p>
+                            <p class="text-sm font-mono text-gray-400">shadow-card</p>
                             <p class="text-xs text-gray-400">0 4px 20px rgba(0, 0, 0, 0.08)</p>
                         </div>
                         <div>
                             <div class="w-full h-24 bg-gray-50 rounded-lg mb-3"
                                 style="box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);"></div>
-                            <p class="text-sm font-mono text-gray-500">shadow-elevated</p>
+                            <p class="text-sm font-mono text-gray-400">shadow-elevated</p>
                             <p class="text-xs text-gray-400">0 8px 30px rgba(0, 0, 0, 0.12)</p>
                         </div>
                     </div>
@@ -432,7 +432,7 @@
                     <h3 class="font-bold text-white mb-4">Durações</h3>
                     <table class="w-full text-sm">
                         <thead>
-                            <tr class="text-left text-gray-500 border-b border-neutral-700">
+                            <tr class="text-left text-gray-400 border-b border-neutral-700">
                                 <th class="pb-2">Token</th>
                                 <th class="pb-2">Duração</th>
                                 <th class="pb-2">Easing</th>
@@ -442,22 +442,22 @@
                             <tr class="border-b border-neutral-700/50">
                                 <td class="py-2 font-mono text-bulma-primary">fast</td>
                                 <td class="py-2">150ms</td>
-                                <td class="py-2 text-gray-500">ease-out</td>
+                                <td class="py-2 text-gray-400">ease-out</td>
                             </tr>
                             <tr class="border-b border-neutral-700/50">
                                 <td class="py-2 font-mono text-bulma-primary">normal</td>
                                 <td class="py-2">300ms</td>
-                                <td class="py-2 text-gray-500">ease-out</td>
+                                <td class="py-2 text-gray-400">ease-out</td>
                             </tr>
                             <tr class="border-b border-neutral-700/50">
                                 <td class="py-2 font-mono text-bulma-primary">slow</td>
                                 <td class="py-2">500ms</td>
-                                <td class="py-2 text-gray-500">ease-out</td>
+                                <td class="py-2 text-gray-400">ease-out</td>
                             </tr>
                             <tr>
                                 <td class="py-2 font-mono text-bulma-primary">entrance</td>
                                 <td class="py-2">800ms</td>
-                                <td class="py-2 text-gray-500 text-xs">cubic-bezier(0.33, 1, 0.68, 1)</td>
+                                <td class="py-2 text-gray-400 text-xs">cubic-bezier(0.33, 1, 0.68, 1)</td>
                             </tr>
                         </tbody>
                     </table>
@@ -468,7 +468,7 @@
                     <h3 class="font-bold text-white mb-4">Estados de Interação</h3>
                     <table class="w-full text-sm">
                         <thead>
-                            <tr class="text-left text-gray-500 border-b border-neutral-700">
+                            <tr class="text-left text-gray-400 border-b border-neutral-700">
                                 <th class="pb-2">Elemento</th>
                                 <th class="pb-2">Hover / Focus</th>
                             </tr>
@@ -513,7 +513,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
                         <div>
                             <span
-                                class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-4 border-b border-neutral-700 pb-2">Normal</span>
+                                class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-4 border-b border-neutral-700 pb-2">Normal</span>
                             <div class="flex gap-4 mb-4">
                                 <div
                                     class="bg-bulma-primary text-neutral-900 font-bold py-3 px-6 rounded text-sm inline-block">
@@ -522,7 +522,7 @@
                                     class="bg-neutral-800 border border-neutral-700 text-white font-bold py-3 px-6 rounded text-sm inline-block">
                                     Secondary</div>
                             </div>
-                            <ul class="text-xs text-gray-500 space-y-1">
+                            <ul class="text-xs text-gray-400 space-y-1">
                                 <li>• Primary: bg primary, texto background</li>
                                 <li>• Secondary: bg surface, border border</li>
                                 <li>• Padding: 12px 24px, radius sm (4px)</li>
@@ -556,15 +556,15 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
                         <div>
                             <span
-                                class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-4 border-b border-neutral-700 pb-2">Normal</span>
+                                class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-4 border-b border-neutral-700 pb-2">Normal</span>
                             <div class="mb-4">
                                 <label
-                                    class="block text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Email</label>
+                                    class="block text-xs font-bold text-gray-400 uppercase tracking-wide mb-2">Email</label>
                                 <div
-                                    class="w-full bg-neutral-700 border border-neutral-600 text-gray-500 px-4 py-3 rounded-lg">
+                                    class="w-full bg-neutral-700 border border-neutral-600 text-gray-400 px-4 py-3 rounded-lg">
                                     nome@exemplo.com</div>
                             </div>
-                            <ul class="text-xs text-gray-500 space-y-1">
+                            <ul class="text-xs text-gray-400 space-y-1">
                                 <li>• Background: border (#2f2f2f)</li>
                                 <li>• Border: 1px #404040</li>
                                 <li>• Padding: 12px 16px, radius md (8px)</li>
@@ -575,7 +575,7 @@
                                 class="block text-xs font-bold text-bulma-primary uppercase tracking-wider mb-4 border-b border-neutral-700 pb-2">Focus</span>
                             <div class="mb-4">
                                 <label
-                                    class="block text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Email</label>
+                                    class="block text-xs font-bold text-gray-400 uppercase tracking-wide mb-2">Email</label>
                                 <div
                                     class="w-full bg-neutral-700 border border-neutral-600 text-white px-4 py-3 rounded-lg simulated-focus relative">
                                     nome@exemplo.com<span class="animate-pulse">|</span>
@@ -599,7 +599,7 @@
                         <div>
                             <div class="bg-neutral-800/50 border border-neutral-700 p-6 rounded-xl mb-4">
                                 <span
-                                    class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-4">Normal</span>
+                                    class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Normal</span>
                                 <div
                                     class="w-10 h-10 bg-bulma-primary/10 rounded-lg flex items-center justify-center text-bulma-primary mb-3">
                                     <i class="ph ph-star text-xl"></i>
@@ -607,7 +607,7 @@
                                 <h5 class="text-lg font-bold text-white mb-1">Título do Card</h5>
                                 <p class="text-gray-400 text-sm">Descrição breve do conteúdo.</p>
                             </div>
-                            <ul class="text-xs text-gray-500 space-y-1">
+                            <ul class="text-xs text-gray-400 space-y-1">
                                 <li>• Background: surface 50% opacity</li>
                                 <li>• Border: 1px border</li>
                                 <li>• Padding: 24-32px, radius lg (12px)</li>
@@ -641,7 +641,7 @@
         </section>
 
         {{-- Footer --}}
-        <footer class="text-center text-gray-500 text-sm py-8 border-t border-neutral-700 mt-12">
+        <footer class="text-center text-gray-400 text-sm py-8 border-t border-neutral-700 mt-12">
             <p>© {{ date('Y') }} Gabriel Silva — Brand Guide v1.0</p>
         </footer>
     </div>

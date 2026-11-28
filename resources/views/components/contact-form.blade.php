@@ -70,7 +70,7 @@
             <i data-lucide="send" class="size-4"></i>
             Enviar mensagem
         </button>
-        <p class="text-xs text-gray-500">
+        <p class="text-xs text-gray-400">
             Respondo em até alguns dias úteis no e-mail informado.
         </p>
     </div>

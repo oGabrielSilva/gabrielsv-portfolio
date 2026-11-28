@@ -75,7 +75,7 @@
                         @if($featured->excerpt)
                             <p class="text-sm leading-relaxed text-gray-400 line-clamp-3">{{ $featured->excerpt }}</p>
                         @endif
-                        <div class="mt-auto flex flex-wrap items-center gap-2 text-xs text-gray-500">
+                        <div class="mt-auto flex flex-wrap items-center gap-2 text-xs text-gray-400">
                             <span>{{ $featured->reading_time ?? 1 }} min</span>
                             @if($featured->published_at)
                                 <span aria-hidden="true">·</span>
@@ -92,7 +92,7 @@
         {{-- Filtros: chips de categoria --}}
         @if(! $isFiltered && $categories->isNotEmpty())
             <nav aria-label="Filtros do blog" class="flex flex-wrap items-center gap-2">
-                <span class="text-xs uppercase tracking-wide text-gray-500">Categorias:</span>
+                <span class="text-xs uppercase tracking-wide text-gray-400">Categorias:</span>
                 @foreach($categories as $cat)
                     <x-blog.chip
                         :label="$cat->name"
@@ -104,7 +104,7 @@
         @endif
 
         @if($isFiltered)
-            <a href="{{ route('blog.index') }}" class="inline-flex items-center gap-1.5 text-xs text-gray-500 transition-colors hover:text-bulma-primary">
+            <a href="{{ route('blog.index') }}" class="inline-flex items-center gap-1.5 text-xs text-gray-400 transition-colors hover:text-bulma-primary">
                 <i data-lucide="arrow-left" class="size-3.5"></i>
                 Ver todos os posts
             </a>
@@ -117,7 +117,7 @@
         @else
             <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach($posts as $post)
-                    <x-blog-post-card :post="$post" />
+                    <x-blog-post-card :post="$post" :heading-level="2" />
                 @endforeach
             </div>
 

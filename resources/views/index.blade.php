@@ -3,7 +3,7 @@
 @section('title', 'Desenvolvedor full stack: projetos open source, blog e ferramentas')
 
 @section('content')
-    <div class="py-12" data-aos="fade-up" data-aos-delay="200">
+    <div class="py-12">
         <span class="text-bulma-primary font-medium tracking-wide text-sm mb-4 block uppercase">DESENVOLVEDOR
             FULLSTACK</span>
         <h1 class="text-5xl md:text-6xl font-bold text-white mb-0 tracking-tight leading-tight">
@@ -102,7 +102,7 @@
                                 {{ $tool['description'] }}
                             </p>
                         </div>
-                        <div class="flex-shrink-0 text-gray-600 group-hover:text-{{ $tool['color'] }} transition-colors">
+                        <div class="flex-shrink-0 text-gray-400 group-hover:text-{{ $tool['color'] }} transition-colors">
                             <i data-lucide="arrow-right" class="w-5 h-5"></i>
                         </div>
                     </div>

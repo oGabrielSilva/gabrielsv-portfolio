@@ -53,19 +53,19 @@
         <div class="bg-neutral-800/50 border border-neutral-700/50 rounded-xl p-3 sm:p-6">
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
                 <div>
-                    <span class="text-xs text-gray-500 uppercase tracking-wide block mb-1">Key</span>
+                    <span class="text-xs text-gray-400 uppercase tracking-wide block mb-1">Key</span>
                     <span id="info-key" class="text-white font-mono text-base sm:text-lg break-all">—</span>
                 </div>
                 <div>
-                    <span class="text-xs text-gray-500 uppercase tracking-wide block mb-1">Code</span>
+                    <span class="text-xs text-gray-400 uppercase tracking-wide block mb-1">Code</span>
                     <span id="info-code" class="text-bulma-primary font-mono text-base sm:text-lg break-all">—</span>
                 </div>
                 <div>
-                    <span class="text-xs text-gray-500 uppercase tracking-wide block mb-1">KeyCode</span>
+                    <span class="text-xs text-gray-400 uppercase tracking-wide block mb-1">KeyCode</span>
                     <span id="info-keycode" class="text-gray-300 font-mono text-base sm:text-lg">—</span>
                 </div>
                 <div>
-                    <span class="text-xs text-gray-500 uppercase tracking-wide block mb-1">Location</span>
+                    <span class="text-xs text-gray-400 uppercase tracking-wide block mb-1">Location</span>
                     <span id="info-location" class="text-gray-300 font-mono text-base sm:text-lg">—</span>
                 </div>
             </div>
