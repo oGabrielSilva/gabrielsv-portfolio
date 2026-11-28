@@ -76,6 +76,22 @@ class PageCacheTest extends TestCase
         $this->get('/blog/post-cacheado')->assertHeader('X-Page-Cache', 'MISS')->assertSee('Titulo novo');
     }
 
+    public function test_a_new_asset_build_invalidates_the_cache(): void
+    {
+        $manifest = public_path('build/manifest.json');
+        $original = filemtime($manifest);
+        $this->get('/blog/post-cacheado');
+
+        touch($manifest, $original + 60);
+        clearstatcache();
+
+        try {
+            $this->get('/blog/post-cacheado')->assertHeader('X-Page-Cache', 'MISS');
+        } finally {
+            touch($manifest, $original);
+        }
+    }
+
     public function test_page_views_are_still_recorded_on_cache_hits(): void
     {
         $this->get('/blog/post-cacheado');

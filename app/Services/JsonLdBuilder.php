@@ -53,6 +53,39 @@ class JsonLdBuilder
         ];
     }
 
+    /**
+     * App -> SoftwareApplication, biblioteca -> SoftwareSourceCode, site -> WebSite.
+     */
+    public function forProject(array $project): array
+    {
+        $type = match ($project['kind']) {
+            'app' => 'SoftwareApplication',
+            'library' => 'SoftwareSourceCode',
+            default => 'WebSite',
+        };
+        $links = $project['links'];
+
+        return array_filter([
+            '@context' => 'https://schema.org',
+            '@type' => $type,
+            'name' => $project['name'],
+            'description' => $project['tagline'],
+            'url' => $links['landing'] ?? $links['site'] ?? $links['npm'] ?? $this->absolute('/projetos/'.$project['slug']),
+            'mainEntityOfPage' => $this->absolute('/projetos/'.$project['slug']),
+            'image' => $project['image'] ? $this->absolute('/'.$project['image']) : null,
+            'codeRepository' => $type === 'SoftwareSourceCode' ? ($links['github'] ?? null) : null,
+            'sameAs' => $type !== 'SoftwareSourceCode' ? ($links['github'] ?? null) : null,
+            'programmingLanguage' => $type === 'SoftwareSourceCode' ? $project['stack'][0] : null,
+            'applicationCategory' => $type === 'SoftwareApplication' ? 'UtilitiesApplication' : null,
+            'operatingSystem' => $type === 'SoftwareApplication' ? $project['platform'] : null,
+            'downloadUrl' => $links['download'] ?? null,
+            'offers' => $type === 'SoftwareApplication' ? ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'BRL'] : null,
+            'license' => $project['license'] ? 'https://opensource.org/licenses/'.$project['license'] : null,
+            'inLanguage' => 'pt-BR',
+            'author' => ['@id' => $this->personId()],
+        ], fn ($v) => $v !== null);
+    }
+
     public function forWebsite(): array
     {
         return [

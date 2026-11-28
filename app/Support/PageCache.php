@@ -34,8 +34,15 @@ class PageCache
         Cache::forever(self::VERSION_KEY, (int) Cache::get(self::VERSION_KEY, 0) + 1);
     }
 
+    /**
+     * A chave muda quando o conteúdo é salvo (versão) ou quando sai um build
+     * novo do Vite (mtime do manifest): HTML antigo aponta para assets com
+     * hash que o deploy já apagou.
+     */
     private function versioned(string $key): string
     {
-        return 'page-cache:'.(int) Cache::get(self::VERSION_KEY, 0).':'.sha1($key);
+        $build = @filemtime(public_path('build/manifest.json')) ?: 0;
+
+        return 'page-cache:'.(int) Cache::get(self::VERSION_KEY, 0).':'.$build.':'.sha1($key);
     }
 }

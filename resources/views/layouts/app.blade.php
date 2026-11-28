@@ -29,6 +29,8 @@
                 <div class="hidden md:flex items-center gap-6 lg:gap-8">
                     <a href="{{ url('/#sobre') }}"
                         class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Sobre</a>
+                    <a href="{{ route('projects.index') }}"
+                        class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Projetos</a>
                     <a href="{{ url('/#servicos') }}"
                         class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Serviços</a>
                     <a href="{{ url('/#blog') }}"
@@ -65,6 +67,8 @@
                 <div class="px-4 py-4 flex flex-col gap-3">
                     <a href="{{ url('/#sobre') }}"
                         class="text-gray-300 hover:text-white transition-colors block py-1">Sobre</a>
+                    <a href="{{ route('projects.index') }}"
+                        class="text-gray-300 hover:text-white transition-colors block py-1">Projetos</a>
                     <a href="{{ url('/#servicos') }}"
                         class="text-gray-300 hover:text-white transition-colors block py-1">Serviços</a>
                     <a href="{{ url('/#blog') }}"

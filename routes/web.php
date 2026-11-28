@@ -5,6 +5,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\OgImageController;
+use App\Http\Controllers\ProjectsController;
 use App\Http\Controllers\SitePageController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\StatsController;
@@ -13,6 +14,13 @@ use App\Http\Controllers\WorldClockController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('index');
+
+// Projetos (dados em config/projects.php)
+Route::get('/projetos', [ProjectsController::class, 'index'])->name('projects.index');
+Route::get('/projetos/{slug}', [ProjectsController::class, 'show'])
+    ->where('slug', '[a-z0-9-]+')
+    ->name('projects.show');
+
 Route::view('/card-generator', 'card-generator')->name('card-generator');
 Route::view('/brand-guide', 'brand-guide')->name('brand-guide');
 // RSS/Atom/JSON feeds (registrado pelo spatie/laravel-feed)

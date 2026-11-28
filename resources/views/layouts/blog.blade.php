@@ -47,6 +47,11 @@
                         <i data-lucide="wrench" class="w-4 h-4"></i>
                         <span>Ferramentas</span>
                     </a>
+                    <a href="{{ route('projects.index') }}"
+                        class="text-sm font-medium text-gray-400 hover:text-white transition-colors inline-flex items-center gap-1.5">
+                        <i data-lucide="folder-git-2" class="w-4 h-4"></i>
+                        <span>Projetos</span>
+                    </a>
                     <a href="{{ route('about') }}"
                         class="text-sm font-medium text-gray-400 hover:text-white transition-colors inline-flex items-center gap-1.5">
                         <i data-lucide="user" class="w-4 h-4"></i>
@@ -94,6 +99,11 @@
                         class="text-gray-300 hover:text-white transition-colors py-2 inline-flex items-center gap-2">
                         <i data-lucide="wrench" class="w-4 h-4"></i>
                         Ferramentas
+                    </a>
+                    <a href="{{ route('projects.index') }}"
+                        class="text-gray-300 hover:text-white transition-colors py-2 inline-flex items-center gap-2">
+                        <i data-lucide="folder-git-2" class="w-4 h-4"></i>
+                        Projetos
                     </a>
                     <a href="{{ route('about') }}"
                         class="text-gray-300 hover:text-white transition-colors py-2 inline-flex items-center gap-2">

@@ -9,6 +9,7 @@ use App\Models\SitePage;
 use App\Models\Tag;
 use App\Providers\AppServiceProvider;
 use App\Support\CanonicalUrl;
+use App\Support\Projects;
 use Illuminate\Http\Response;
 use Illuminate\Support\Carbon;
 
@@ -44,6 +45,13 @@ class SitemapController extends Controller
             ['loc' => route('stats'), 'priority' => '0.4', 'changefreq' => 'daily', 'lastmod' => $now],
         ]);
         // brand-guide e card-generator ficam de fora: são noindex.
+
+        // Projetos: lastmod = última edição de config/projects.php.
+        $projectsLastmod = Carbon::createFromTimestamp(filemtime(config_path('projects.php')))->toAtomString();
+        $urls->push(['loc' => route('projects.index'), 'priority' => '0.8', 'changefreq' => 'monthly', 'lastmod' => $projectsLastmod]);
+        foreach (Projects::all() as $project) {
+            $urls->push(['loc' => route('projects.show', $project['slug']), 'priority' => '0.7', 'changefreq' => 'monthly', 'lastmod' => $projectsLastmod]);
+        }
 
         foreach (LegalPage::all() as $page) {
             $urls->push([

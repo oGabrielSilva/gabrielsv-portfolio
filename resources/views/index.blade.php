@@ -35,6 +35,26 @@
 
     <x-about-section />
 
+    <section id="projetos" class="mb-24 scroll-mt-32" aria-labelledby="projetos-titulo">
+        <div class="flex flex-col md:flex-row justify-between md:items-end gap-4 mb-10" data-aos="fade-up">
+            <div>
+                <span class="text-bulma-primary font-bold tracking-wider text-sm uppercase">Open source</span>
+                <h2 id="projetos-titulo" class="text-3xl md:text-4xl font-bold text-white mt-2">Projetos</h2>
+            </div>
+            <a href="{{ route('projects.index') }}"
+                class="text-sm font-bold text-bulma-primary hover:text-white transition-colors inline-flex items-center gap-1.5">
+                <span>Ver todos os projetos</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            </a>
+        </div>
+
+        <ul class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            @foreach(\App\Support\Projects::featured() as $project)
+                <li>@include('projects.partials.card', ['project' => $project, 'headingLevel' => 3])</li>
+            @endforeach
+        </ul>
+    </section>
+
     <section id="servicos" class="mb-24 scroll-mt-32">
         <div class="flex items-end justify-between mb-12" data-aos="fade-right">
             <div>

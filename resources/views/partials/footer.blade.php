@@ -63,6 +63,7 @@
                 <ul class="space-y-2 text-sm">
                     <li><a href="{{ route('index') }}" class="text-gray-400 transition-colors hover:text-bulma-primary">Início</a></li>
                     <li><a href="{{ route('blog.index') }}" class="text-gray-400 transition-colors hover:text-bulma-primary">Blog</a></li>
+                    <li><a href="{{ route('projects.index') }}" class="text-gray-400 transition-colors hover:text-bulma-primary">Projetos</a></li>
                     <li><a href="{{ route('tools.index') }}" class="text-gray-400 transition-colors hover:text-bulma-primary">Ferramentas</a></li>
                     <li><a href="{{ route('about') }}" class="text-gray-400 transition-colors hover:text-bulma-primary">Sobre</a></li>
                     <li><a href="{{ route('contact') }}" class="text-gray-400 transition-colors hover:text-bulma-primary">Contato</a></li>
