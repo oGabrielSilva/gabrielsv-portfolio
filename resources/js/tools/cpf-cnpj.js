@@ -1,4 +1,4 @@
-import { cnpj as CNPJ, cpf as CPF } from "cpf-cnpj-validator";
+import { cnpj as CNPJ, cpf as CPF } from "../utils/cpf-cnpj.js";
 import { escapeHtml, escapeAttr } from "../utils/dom.js";
 import { copyText } from "../utils/clipboard.js";
 import { showToast } from "../utils/toast.js";
