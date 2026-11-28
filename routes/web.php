@@ -11,6 +11,7 @@ use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\StatsController;
 use App\Http\Controllers\ToolsController;
 use App\Http\Controllers\WorldClockController;
+use App\Support\LegacyLinks;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('index');
@@ -50,6 +51,9 @@ Route::get('/blog/buscar', [BlogController::class, 'search'])
     ->name('blog.search')
     ->middleware('throttle:60,1');
 Route::get('/blog/categoria/{category:slug}', [BlogController::class, 'byCategory'])->name('blog.category');
+// Tags fundidas (App\Support\LegacyLinks::TAG_ALIASES) → 301 para a tag mantida.
+Route::get('/blog/tag/{alias}', fn (string $alias) => redirect()->route('blog.tag', LegacyLinks::TAG_ALIASES[$alias], 301))
+    ->whereIn('alias', array_keys(LegacyLinks::TAG_ALIASES));
 Route::get('/blog/tag/{tag:slug}', [BlogController::class, 'byTag'])->name('blog.tag');
 Route::get('/blog/serie/{slug}', [BlogController::class, 'bySeries'])->name('blog.series');
 Route::get('/blog/{post:slug}', [BlogController::class, 'show'])
@@ -145,4 +149,26 @@ Route::prefix('tools')->name('tools.')->group(function () {
     Route::get('/whatsapp-link', [ToolsController::class, 'whatsappLink'])->name('whatsapp-link');
     Route::get('/email-link', [ToolsController::class, 'emailLink'])->name('email-link');
     Route::get('/ics-generator', [ToolsController::class, 'icsGenerator'])->name('ics-generator');
+});
+
+// URLs do WordPress antigo (gabrielsv.com/{slug}/ e /c/.../{categoria}/), que o
+// domínio raiz redireciona para cá: 301 para o post ou a categoria atual.
+Route::fallback(function (string $fallbackPlaceholder) {
+    $segments = explode('/', trim($fallbackPlaceholder, '/'));
+
+    if ($segments[0] === 'c' && count($segments) > 1) {
+        $category = \App\Models\Category::where('slug', end($segments))->first();
+        abort_if($category === null, 404);
+
+        return redirect()->route('blog.category', $category, 301);
+    }
+
+    if (count($segments) === 1) {
+        $post = \App\Models\Post::published()->where('slug', $segments[0])->first();
+        abort_if($post === null, 404);
+
+        return redirect()->route('blog.show', $post, 301);
+    }
+
+    abort(404);
 });
