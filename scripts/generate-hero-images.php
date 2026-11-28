@@ -3,13 +3,13 @@
 /**
  * Gera variantes responsivas + WebP da imagem hero "Quem sou eu".
  *
- * Input:  public/IMG_20241226_184124563.jpg (2450x2448, 1.25 MB)
+ * Input:  resources/images/hero-source.jpg (2450x2448, sem EXIF/GPS)
  * Output: public/img/hero-{512,1024}.{webp,jpg} — exibido em 256-320px (1x/2x)
  *
  * Rodar: php scripts/generate-hero-images.php
  */
 
-$source = __DIR__ . '/../public/IMG_20241226_184124563.jpg';
+$source = __DIR__ . '/../resources/images/hero-source.jpg';
 $outputDir = __DIR__ . '/../public/img';
 
 if (!file_exists($source)) {
