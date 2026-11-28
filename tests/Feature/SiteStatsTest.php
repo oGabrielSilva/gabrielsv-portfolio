@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Category;
+use App\Models\PageView;
 use App\Models\Post;
 use App\Utils\SiteStats;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -59,7 +60,7 @@ class SiteStatsTest extends TestCase
     {
         $post = Post::factory()->create(['slug' => 'meu-post', 'title' => 'Meu post']);
         foreach (range(1, 3) as $_) {
-            \App\Models\PageView::create(['path' => '/blog/meu-post', 'device' => 'desktop', 'is_bot' => false, 'viewed_at' => now()]);
+            PageView::create(['path' => '/blog/meu-post', 'device' => 'desktop', 'is_bot' => false, 'viewed_at' => now()]);
         }
 
         $stats = SiteStats::fullStats();

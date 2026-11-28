@@ -6,11 +6,14 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\OgImageController;
 use App\Http\Controllers\ProjectsController;
-use App\Http\Controllers\SitePageController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\SitePageController;
 use App\Http\Controllers\StatsController;
 use App\Http\Controllers\ToolsController;
 use App\Http\Controllers\WorldClockController;
+use App\Models\Category;
+use App\Models\Post;
+use App\Models\SitePage;
 use App\Support\LegacyLinks;
 use Illuminate\Support\Facades\Route;
 
@@ -68,16 +71,16 @@ Route::get('/og/post/{post:slug}.png', [OgImageController::class, 'post'])->name
 
 // Páginas-mosaico editáveis no console (SitePage)
 Route::get('/uses', fn () => app(SitePageController::class)->show(
-    \App\Models\SitePage::where('slug', 'uses')->firstOrFail()
+    SitePage::where('slug', 'uses')->firstOrFail()
 ))->name('uses');
 Route::get('/now', fn () => app(SitePageController::class)->show(
-    \App\Models\SitePage::where('slug', 'now')->firstOrFail()
+    SitePage::where('slug', 'now')->firstOrFail()
 ))->name('now');
 Route::get('/sobre', fn () => app(SitePageController::class)->show(
-    \App\Models\SitePage::where('slug', 'sobre')->firstOrFail()
+    SitePage::where('slug', 'sobre')->firstOrFail()
 ))->name('about');
 Route::get('/contato', fn () => app(SitePageController::class)->show(
-    \App\Models\SitePage::where('slug', 'contato')->firstOrFail()
+    SitePage::where('slug', 'contato')->firstOrFail()
 ))->name('contact');
 Route::post('/contato', [ContactController::class, 'store'])
     ->middleware('throttle:5,60')
@@ -108,7 +111,7 @@ Route::prefix('tools')->name('tools.')->group(function () {
     Route::get('/image-compressor', [ToolsController::class, 'imageCompressor'])->name('image-compressor');
 
     // CPF/CNPJ Generator - URLs amigáveis para SEO
-    Route::get('/cpf-cnpj', fn() => redirect()->route('tools.cpf'))->name('cpf-cnpj');
+    Route::get('/cpf-cnpj', fn () => redirect()->route('tools.cpf'))->name('cpf-cnpj');
     Route::get('/cpf', [ToolsController::class, 'cpfCnpj'])->name('cpf')->defaults('type', 'cpf');
     Route::get('/cnpj', [ToolsController::class, 'cpfCnpj'])->name('cnpj')->defaults('type', 'cnpj');
 
@@ -157,14 +160,14 @@ Route::fallback(function (string $fallbackPlaceholder) {
     $segments = explode('/', trim($fallbackPlaceholder, '/'));
 
     if ($segments[0] === 'c' && count($segments) > 1) {
-        $category = \App\Models\Category::where('slug', end($segments))->first();
+        $category = Category::where('slug', end($segments))->first();
         abort_if($category === null, 404);
 
         return redirect()->route('blog.category', $category, 301);
     }
 
     if (count($segments) === 1) {
-        $post = \App\Models\Post::published()->where('slug', $segments[0])->first();
+        $post = Post::published()->where('slug', $segments[0])->first();
         abort_if($post === null, 404);
 
         return redirect()->route('blog.show', $post, 301);

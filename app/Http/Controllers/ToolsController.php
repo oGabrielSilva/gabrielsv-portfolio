@@ -5,16 +5,15 @@ namespace App\Http\Controllers;
 use App\Providers\AppServiceProvider;
 use App\Services\LoremService;
 use App\Services\UuidService;
-use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class ToolsController extends Controller
 {
     public function __construct(
         private UuidService $uuidService,
         private LoremService $loremService
-    ) {
-    }
+    ) {}
 
     public function index()
     {
@@ -34,7 +33,7 @@ class ToolsController extends Controller
      */
     public function uuidByType(string $type)
     {
-        if (!$this->uuidService->isValidType($type)) {
+        if (! $this->uuidService->isValidType($type)) {
             abort(404);
         }
 

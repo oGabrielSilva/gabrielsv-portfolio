@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\FlushesPageCache;
+use Database\Factories\UserFactory;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Models\Contracts\HasAvatar;
 use Filament\Panel;
@@ -16,7 +17,8 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 class User extends Authenticatable implements FilamentUser, HasAvatar, HasMedia
 {
     use FlushesPageCache;
-    /** @use HasFactory<\Database\Factories\UserFactory> */
+
+    /** @use HasFactory<UserFactory> */
     use HasFactory, InteractsWithMedia, Notifiable;
 
     protected $fillable = [

@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Services\Charts\ChartData;
 use DOMDocument;
 use DOMElement;
 use DOMXPath;
@@ -78,7 +79,7 @@ class MarkupRenderer
                 ? trim($node->textContent)
                 : $node->getAttribute('data-chart');
             try {
-                $chart = \App\Services\Charts\ChartData::fromJson($json);
+                $chart = ChartData::fromJson($json);
             } catch (\Throwable) {
                 $node->parentNode?->removeChild($node);
                 $changed = true;
@@ -115,7 +116,7 @@ class MarkupRenderer
                 continue;
             }
             try {
-                $chart = \App\Services\Charts\ChartData::fromJson($json);
+                $chart = ChartData::fromJson($json);
             } catch (\Throwable) {
                 // Não é gráfico: code block normal, deixa quieto.
                 continue;
@@ -141,7 +142,7 @@ class MarkupRenderer
         return $out;
     }
 
-    private function replaceWithChartFigure(DOMDocument $dom, DOMElement $node, string $json, \App\Services\Charts\ChartData $chart): void
+    private function replaceWithChartFigure(DOMDocument $dom, DOMElement $node, string $json, ChartData $chart): void
     {
         $figure = $dom->createElement('figure');
         $figure->setAttribute('class', 'chart');
