@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\CachePublicPages;
+use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\TrackPageView;
 use App\Support\DatabaseUnavailable;
 use Illuminate\Foundation\Application;
@@ -15,6 +16,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Global: vale também para o /console e para as respostas 503.
+        $middleware->append(SecurityHeaders::class);
+
         $middleware->web(append: [
             TrackPageView::class,
             CachePublicPages::class,
