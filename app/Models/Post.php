@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\FlushesPageCache;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -16,6 +17,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 
 class Post extends Model implements Feedable, HasMedia
 {
+    use FlushesPageCache;
     use HasFactory;
     use InteractsWithMedia;
     use SoftDeletes;
