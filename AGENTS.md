@@ -25,7 +25,7 @@ Domínio em produção: **eu.gabrielsv.com** (Hostinger compartilhada). Admin em
 | Feeds        | `spatie/laravel-feed` (RSS, Atom, JSON Feed em `/feed.xml`, `/atom.xml`)|
 | Markdown     | Tempest/highlight (syntax) + custom MarkupRenderer                      |
 | Anti-bot     | Cloudflare Turnstile + honeypot + Laravel throttle                      |
-| Analytics    | GA4 (`G-YYD5Q9MDYZ`) + AdSense Auto Ads (`ca-pub-…`)                    |
+| Analytics    | GA4 + AdSense Auto Ads, só após consentimento (`resources/js/consent.js`) |
 | Infra local  | Docker Compose (Nginx + PHP-FPM + MySQL + Redis + Mailpit)              |
 
 ## Estrutura de Diretórios
