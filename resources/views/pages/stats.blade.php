@@ -80,7 +80,7 @@
             </div>
         </section>
 
-        @if($stats['top_posts']->isNotEmpty())
+        @if(! empty($stats['top_posts']))
             <section class="space-y-3">
                 <h2 class="text-sm font-semibold uppercase tracking-wide text-bulma-primary">Top 5 posts (últimos 30 dias)</h2>
                 <ol class="space-y-2">

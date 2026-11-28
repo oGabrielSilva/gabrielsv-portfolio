@@ -77,9 +77,9 @@
                 <ul class="space-y-2 text-sm">
                     @forelse($topCategories as $cat)
                         <li>
-                            <a href="{{ route('blog.category', $cat) }}" class="text-gray-400 transition-colors hover:text-bulma-primary">
-                                {{ $cat->name }}
-                                <span class="text-xs text-gray-600">({{ $cat->posts_count }})</span>
+                            <a href="{{ route('blog.category', $cat['slug']) }}" class="text-gray-400 transition-colors hover:text-bulma-primary">
+                                {{ $cat['name'] }}
+                                <span class="text-xs text-gray-600">({{ $cat['posts_count'] }})</span>
                             </a>
                         </li>
                     @empty

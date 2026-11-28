@@ -114,4 +114,16 @@ return [
 
     'prefix' => env('CACHE_PREFIX', Str::slug((string) env('APP_NAME', 'laravel')).'-cache-'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Serializable Classes
+    |--------------------------------------------------------------------------
+    |
+    | Laravel 13: nenhum objeto PHP é desserializado do cache (protege contra
+    | gadget chains se o APP_KEY vazar). O app só guarda arrays e escalares.
+    |
+    */
+
+    'serializable_classes' => false,
+
 ];

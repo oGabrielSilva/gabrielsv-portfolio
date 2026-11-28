@@ -43,11 +43,7 @@ class BlogController extends Controller
 
         $posts = $query->orderByDesc('published_at')->paginate(self::PER_PAGE);
 
-        $categories = Category::query()
-            ->withCount(['posts' => fn ($q) => $q->where('status', 'published')])
-            ->having('posts_count', '>', 0)
-            ->orderBy('name')
-            ->get();
+        $categories = $this->sidebarCategories();
 
         return view('blog.index', [
             'posts' => $posts,
@@ -66,11 +62,7 @@ class BlogController extends Controller
             ->orderByDesc('published_at')
             ->paginate(self::PER_PAGE);
 
-        $categories = Category::query()
-            ->withCount(['posts' => fn ($q) => $q->where('status', 'published')])
-            ->having('posts_count', '>', 0)
-            ->orderBy('name')
-            ->get();
+        $categories = $this->sidebarCategories();
 
         return view('blog.index', [
             'posts' => $posts,
@@ -93,11 +85,7 @@ class BlogController extends Controller
             ->orderByDesc('published_at')
             ->paginate(self::PER_PAGE);
 
-        $categories = Category::query()
-            ->withCount(['posts' => fn ($q) => $q->where('status', 'published')])
-            ->having('posts_count', '>', 0)
-            ->orderBy('name')
-            ->get();
+        $categories = $this->sidebarCategories();
 
         return view('blog.index', [
             'posts' => $posts,
@@ -224,5 +212,19 @@ class BlogController extends Controller
             ->values();
 
         return response()->json(['results' => $posts->concat($tools)->values()]);
+    }
+
+    /**
+     * Categorias com pelo menos um post publicado, para o filtro lateral.
+     */
+    private function sidebarCategories()
+    {
+        $published = fn ($q) => $q->published();
+
+        return Category::query()
+            ->whereHas('posts', $published)
+            ->withCount(['posts' => $published])
+            ->orderBy('name')
+            ->get();
     }
 }

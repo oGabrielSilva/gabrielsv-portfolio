@@ -26,7 +26,7 @@ class ToolsController extends Controller
      */
     public function uuid()
     {
-        return redirect()->route('tools.uuid.type', ['type' => 'uuid-v4']);
+        return redirect()->route('tools.uuid.type', ['type' => 'uuid-v4'], 301);
     }
 
     /**
