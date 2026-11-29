@@ -167,7 +167,7 @@ Valores reais ficam **só no servidor**. Nunca commitar. Pelo menos:
 
 - `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://eu.gabrielsv.com`
 - `DB_*` apontando pro MySQL da Hostinger (host, database, user, password fornecidos no painel hPanel)
-- `CACHE_DRIVER=file`, `SESSION_DRIVER=file`, `QUEUE_CONNECTION=sync` (Redis não disponível no shared)
+- `CACHE_STORE=file` (o Laravel 11+ não lê mais `CACHE_DRIVER`; com `database` o cache de páginas bateria no MySQL), `SESSION_DRIVER=file`, `QUEUE_CONNECTION=sync` (Redis não disponível no shared)
 - `MAIL_*` via SMTP da Hostinger ou serviço externo
 - `GA_MEASUREMENT_ID=G-YYD5Q9MDYZ`, `GOOGLE_ADS_CLIENT_ID=ca-pub-…`
 - `TURNSTILE_SITE_KEY=…`, `TURNSTILE_SECRET_KEY=…` (widget dedicado pra `eu.gabrielsv.com`)
