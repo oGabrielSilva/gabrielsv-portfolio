@@ -1,3 +1,4 @@
+@php($postsTotal = \App\Utils\SiteStats::quickStats()['posts_total'])
 <section id="sobre" class="mb-24 scroll-mt-32">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
         <div data-aos="fade-right">
@@ -13,8 +14,8 @@
                     reativas no frontend.
                 </p>
                 <p>
-                    Meu stack principal gira em torno de Laravel, Node.js e Vue/Nuxt, mas também tenho um pé
-                    firme na infraestrutura.
+                    Meu stack principal gira em torno de Laravel, Node.js e Vue/Nuxt. Nos projetos pessoais
+                    também uso C#/.NET e Rust para apps desktop, como o Caixa-Preta e o Inspectre.
                 </p>
                 <p>
                     Quando não estou desenvolvendo ou refatorando código, estou documentando esses
@@ -25,12 +26,12 @@
             <div class="mt-8 flex gap-4">
                 <div class="flex flex-col">
                     <span class="text-3xl font-bold text-white">5+</span>
-                    <span class="text-sm text-gray-500">Anos de XP</span>
+                    <span class="text-sm text-gray-400">Anos de XP</span>
                 </div>
                 <div class="w-px bg-neutral-700 mx-2"></div>
                 <div class="flex flex-col">
-                    <span class="text-3xl font-bold text-white">15+</span>
-                    <span class="text-sm text-gray-500">Artigos</span>
+                    <span class="text-3xl font-bold text-white">{{ $postsTotal }}</span>
+                    <span class="text-sm text-gray-400">Artigos</span>
                 </div>
             </div>
 
@@ -42,7 +43,7 @@
         </div>
 
         <div class="relative flex justify-center items-center" data-aos="fade-left">
-            <div class="absolute w-64 h-64 md:w-80 md:h-80 border border-neutral-700/50 -z-10 animate-[spin_10s_linear_infinite]"
+            <div class="absolute w-64 h-64 md:w-80 md:h-80 border border-neutral-700/50 -z-10 motion-safe:animate-[spin_10s_linear_infinite]"
                 style="border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;"></div>
 
             <div class="w-64 h-64 md:w-80 md:h-80 overflow-hidden relative z-10 bg-neutral-800 transition-all duration-500 ease-in-out hover:scale-105"

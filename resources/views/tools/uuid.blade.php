@@ -36,7 +36,7 @@
                                     class="flex items-center justify-between gap-x-3.5 py-2 px-3 rounded-lg text-sm transition-colors
                                                                                                             {{ $currentType === $typeKey ? 'bg-bulma-primary/10 text-bulma-primary' : 'text-gray-300 hover:bg-neutral-700 hover:text-white' }}">
                                     <span>{{ $typeData['label'] }}</span>
-                                    <span class="text-xs text-gray-500">{{ $typeData['short'] }}</span>
+                                    <span class="text-xs text-gray-400">{{ $typeData['short'] }}</span>
                                 </a>
                             @endforeach
                         </div>
@@ -78,7 +78,7 @@
                         <code
                             class="flex-1 py-2 px-3 bg-neutral-900 rounded-lg text-xs sm:text-sm text-gray-300 font-mono break-all uuid-item">{{ $id }}</code>
                         <button type="button"
-                            class="copy-btn p-2 text-gray-500 hover:text-bulma-primary transition-colors"
+                            class="copy-btn p-2 text-gray-400 hover:text-bulma-primary transition-colors"
                             data-value="{{ $id }}" title="Copiar">
                             <i data-lucide="copy" class="w-4 h-4"></i>
                         </button>

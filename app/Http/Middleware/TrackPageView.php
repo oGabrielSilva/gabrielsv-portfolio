@@ -21,6 +21,7 @@ class TrackPageView
         'storage/*',
         'sitemap.xml',
         'robots.txt',
+        'ads.txt',
         'favicon.*',
         'livewire/*',
         'filament/*',
@@ -40,15 +41,20 @@ class TrackPageView
 
     public function handle(Request $request, Closure $next): Response
     {
-        $response = $next($request);
+        return $next($request);
+    }
 
+    /**
+     * Grava depois que a resposta saiu: a visita (inclusive as servidas do
+     * cache de página) não segura a página nem a derruba se o banco falhar.
+     */
+    public function terminate(Request $request, Response $response): void
+    {
         try {
             $this->record($request, $response);
         } catch (Throwable) {
             // Telemetria nunca quebra a request.
         }
-
-        return $response;
     }
 
     private function record(Request $request, Response $response): void

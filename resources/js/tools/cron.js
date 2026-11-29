@@ -201,7 +201,7 @@ class CronExplainer {
         }).join('');
 
         if (runs.length === 0) {
-            this.nextRuns.innerHTML = '<p class="text-gray-500 text-sm">Não foi possível calcular as próximas execuções</p>';
+            this.nextRuns.innerHTML = '<p class="text-gray-400 text-sm">Não foi possível calcular as próximas execuções</p>';
         }
     }
 

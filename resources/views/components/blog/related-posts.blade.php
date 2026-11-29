@@ -2,7 +2,7 @@
 
 @if($posts && $posts->count() > 0)
     <section aria-labelledby="related-heading" class="space-y-4">
-        <h2 id="related-heading" class="text-sm font-semibold uppercase tracking-wide text-gray-500">
+        <h2 id="related-heading" class="text-sm font-semibold uppercase tracking-wide text-gray-400">
             Continua a leitura
         </h2>
 
@@ -40,7 +40,7 @@
                             {{ $related->title }}
                         </h3>
 
-                        <div class="flex items-center gap-2 text-xs text-gray-500">
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
                             <span>{{ $related->reading_time ?? 1 }} min</span>
                             @if($related->published_at)
                                 <span aria-hidden="true">·</span>

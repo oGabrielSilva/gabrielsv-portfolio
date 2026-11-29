@@ -212,21 +212,19 @@ class AppServiceProvider extends ServiceProvider
         View::share('toolsList', self::TOOLS);
         View::share('site', config('site'));
 
-        // Define onde o AdSense pode aparecer: homepage, blog e tools.
-        // Páginas estáticas (brand-guide, card-generator, /uses, /now, /sobre, /stats, /legal/*) ficam de fora.
-        View::composer('partials.adsense', function ($view) {
+        // GA4 e AdSense só carregam depois do consentimento (resources/js/consent.js).
+        // AdSense: só home, blog e ferramentas. GA4: todo o site público, nunca o /console.
+        View::composer('partials.consent', function ($view) {
             $route = Route::currentRouteName() ?? '';
             $showAds = $route === 'index'
                 || Str::startsWith($route, 'blog.')
                 || Str::startsWith($route, 'tools.');
-            $view->with('showAds', $showAds);
-        });
-
-        // GA4: roda em todo o site público; bloqueia no /console (Filament admin).
-        View::composer('partials.google-analytics', function ($view) {
-            $route = Route::currentRouteName() ?? '';
             $showAnalytics = ! Str::startsWith($route, 'filament.');
-            $view->with('showAnalytics', $showAnalytics);
+
+            $view->with('consentIds', array_filter([
+                'analytics' => $showAnalytics ? config('services.google_analytics.measurement_id') : null,
+                'ads' => $showAds ? config('services.google_ads.client_id') : null,
+            ]));
         });
     }
 }

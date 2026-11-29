@@ -12,7 +12,7 @@
             <p class="text-gray-400 max-w-2xl leading-relaxed">
                 Ferramenta interna para prototipação e teste de cartas do nosso card game em desenvolvimento. Use para experimentar mecânicas, visualizar designs e validar conceitos com a equipe.
             </p>
-            <div class="mt-4 p-3 bg-neutral-900/50 border border-neutral-700 rounded text-xs text-gray-500">
+            <div class="mt-4 p-3 bg-neutral-900/50 border border-neutral-700 rounded text-xs text-gray-400">
                 <strong class="text-gray-400">Termos de Uso:</strong> Esta é uma ferramenta de desenvolvimento interno.
                 As cartas criadas aqui são apenas para fins de teste e prototipação. Todos os designs e mecânicas estão sujeitos a alterações.
                 Não use para fins comerciais ou distribuição pública.
@@ -32,7 +32,7 @@
                             <input type="file" id="card-image" accept="image/*"
                                 class="block w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-bulma-primary file:text-neutral-900 hover:file:bg-bulma-primary/90 file:cursor-pointer transition-all" />
                         </div>
-                        <p class="text-xs text-gray-500">Recomendado: imagem quadrada ou vertical</p>
+                        <p class="text-xs text-gray-400">Recomendado: imagem quadrada ou vertical</p>
                     </div>
 
                     <div class="space-y-2">
@@ -250,7 +250,7 @@
                     Exportar Carta (Frente)
                 </button>
 
-                <p class="text-xs text-gray-500 text-center">A imagem será exportada em alta qualidade</p>
+                <p class="text-xs text-gray-400 text-center">A imagem será exportada em alta qualidade</p>
             </div>
 
         </div>
@@ -288,7 +288,7 @@
                     <input type="text" id="class-key" required
                         placeholder="EXEMPLO"
                         class="w-full bg-neutral-800 border border-neutral-700 rounded p-3 text-sm outline-none focus:border-bulma-primary transition-all text-white uppercase" />
-                    <p class="text-xs text-gray-500">Use letras maiúsculas e underscores apenas</p>
+                    <p class="text-xs text-gray-400">Use letras maiúsculas e underscores apenas</p>
                 </div>
 
                 <div class="space-y-2">

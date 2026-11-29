@@ -34,7 +34,7 @@
 
         @if($recent->isNotEmpty())
             <section class="space-y-3 text-left">
-                <h2 class="text-xs font-semibold uppercase tracking-wide text-gray-500">Últimos posts</h2>
+                <h2 class="text-xs font-semibold uppercase tracking-wide text-gray-400">Últimos posts</h2>
                 <ul class="space-y-2">
                     @foreach($recent as $p)
                         <li>

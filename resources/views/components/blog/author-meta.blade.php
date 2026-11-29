@@ -16,22 +16,22 @@
     </div>
 
     @if($publishedAt)
-        <span aria-hidden="true" class="text-gray-700">·</span>
+        <span aria-hidden="true" class="text-gray-400">·</span>
         <time datetime="{{ $publishedAt->toAtomString() }}">
             {{ $publishedAt->translatedFormat('d \d\e F \d\e Y') }}
         </time>
     @endif
 
     @if($wasUpdated)
-        <span aria-hidden="true" class="text-gray-700">·</span>
-        <span class="text-gray-500">
+        <span aria-hidden="true" class="text-gray-400">·</span>
+        <span class="text-gray-400">
             Atualizado em
             <time datetime="{{ $updatedAt->toAtomString() }}">{{ $updatedAt->translatedFormat('d/m/Y') }}</time>
         </span>
     @endif
 
     @if($post->reading_time)
-        <span aria-hidden="true" class="text-gray-700">·</span>
-        <span class="text-gray-500">{{ $post->reading_time }} min de leitura</span>
+        <span aria-hidden="true" class="text-gray-400">·</span>
+        <span class="text-gray-400">{{ $post->reading_time }} min de leitura</span>
     @endif
 </div>

@@ -15,7 +15,7 @@
     data-share-title="{{ $title }}"
     data-share-text="{{ $excerpt }}"
 >
-    <span class="text-xs uppercase tracking-wide text-gray-500">Compartilhar:</span>
+    <span class="text-xs uppercase tracking-wide text-gray-400">Compartilhar:</span>
 
     {{-- Botão nativo Web Share API (visível só se suportado, ativado via JS) --}}
     <button

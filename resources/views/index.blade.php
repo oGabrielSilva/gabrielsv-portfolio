@@ -1,19 +1,21 @@
 @extends('layouts.app')
 
+@section('title', 'Desenvolvedor full stack: projetos open source, blog e ferramentas')
+
 @section('content')
-    <div class="py-12" data-aos="fade-up" data-aos-delay="200">
+    <div class="py-12">
         <span class="text-bulma-primary font-medium tracking-wide text-sm mb-4 block uppercase">DESENVOLVEDOR
             FULLSTACK</span>
         <h1 class="text-5xl md:text-6xl font-bold text-white mb-0 tracking-tight leading-tight">
             Gabriel Henrique da Silva
         </h1>
-        <h3 class="mb-6 text-5xl md:text-6xl font-bold text-gray-400 tracking-tight leading-tight">
+        <p class="mb-6 text-5xl md:text-6xl font-bold text-gray-400 tracking-tight leading-tight">
             Código limpo. Soluções robustas.
-        </h3>
+        </p>
         <p class="max-w-xl text-gray-400 pb-10 leading-relaxed">
-            Especialista em Desenvolvimento Web com foco em ecossistemas modernos do Node.js e PHP. Uso este espaço
-            para unir o útil ao agradável: compartilhar insights sobre tecnologia e carreira enquanto aprimoro, em
-            público, o Capsulepress, o tema que dá vida a estas páginas.
+            Desenvolvo para a web com PHP/Laravel e Node/TypeScript e, fora dela, apps desktop em C#/.NET e Rust.
+            Aqui ficam meus projetos open source, os artigos que escrevo sobre o que aprendo e uma coleção de
+            ferramentas gratuitas para devs.
         </p>
 
         <div class="flex flex-wrap gap-4">
@@ -22,7 +24,7 @@
                 Ver últimos artigos
                 <i data-lucide="arrow-down" class="w-4 h-4"></i>
             </a>
-            <a href="mailto:help@rota42.com"
+            <a href="{{ route('contact') }}"
                 class="border border-neutral-700 hover:border-gray-500 text-white font-medium py-3 px-6 rounded transition-all bg-neutral-800 transform hover:-translate-y-1">
                 Entrar em contato
             </a>
@@ -32,6 +34,26 @@
     <hr class="border-neutral-800 my-20" data-aos="fade-in">
 
     <x-about-section />
+
+    <section id="projetos" class="mb-24 scroll-mt-32" aria-labelledby="projetos-titulo">
+        <div class="flex flex-col md:flex-row justify-between md:items-end gap-4 mb-10" data-aos="fade-up">
+            <div>
+                <span class="text-bulma-primary font-bold tracking-wider text-sm uppercase">Open source</span>
+                <h2 id="projetos-titulo" class="text-3xl md:text-4xl font-bold text-white mt-2">Projetos</h2>
+            </div>
+            <a href="{{ route('projects.index') }}"
+                class="text-sm font-bold text-bulma-primary hover:text-white transition-colors inline-flex items-center gap-1.5">
+                <span>Ver todos os projetos</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            </a>
+        </div>
+
+        <ul class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            @foreach(\App\Support\Projects::featured() as $project)
+                <li>@include('projects.partials.card', ['project' => $project, 'headingLevel' => 3])</li>
+            @endforeach
+        </ul>
+    </section>
 
     <section id="servicos" class="mb-24 scroll-mt-32">
         <div class="flex items-end justify-between mb-12" data-aos="fade-right">
@@ -80,7 +102,7 @@
                                 {{ $tool['description'] }}
                             </p>
                         </div>
-                        <div class="flex-shrink-0 text-gray-600 group-hover:text-{{ $tool['color'] }} transition-colors">
+                        <div class="flex-shrink-0 text-gray-400 group-hover:text-{{ $tool['color'] }} transition-colors">
                             <i data-lucide="arrow-right" class="w-5 h-5"></i>
                         </div>
                     </div>

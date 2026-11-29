@@ -1,7 +1,7 @@
 @props(['items' => []])
 
 @if(count($items) > 0)
-    <nav aria-label="Breadcrumbs" class="text-xs text-gray-500">
+    <nav aria-label="Breadcrumbs" class="text-xs text-gray-400">
         <ol class="flex flex-wrap items-center gap-1.5">
             @foreach($items as $i => $item)
                 <li class="flex items-center gap-1.5">
@@ -13,7 +13,7 @@
                         <span class="text-gray-400" aria-current="page">{{ $item['name'] }}</span>
                     @endif
                     @if($i < count($items) - 1)
-                        <span aria-hidden="true" class="text-gray-700">›</span>
+                        <span aria-hidden="true" class="text-gray-400">›</span>
                     @endif
                 </li>
             @endforeach

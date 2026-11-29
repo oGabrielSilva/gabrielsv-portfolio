@@ -56,7 +56,7 @@
                             Copiar
                         </button>
                     </div>
-                    <textarea id="encode-output" rows="4" readonly
+                    <textarea id="encode-output" aria-label="Resultado em Base64" rows="4" readonly
                         class="w-full py-3 px-4 rounded-lg border border-neutral-600 bg-neutral-900 text-gray-300 focus:outline-none resize-none font-mono text-sm"></textarea>
                 </div>
             </div>
@@ -90,7 +90,7 @@
                             Copiar
                         </button>
                     </div>
-                    <textarea id="decode-output" rows="4" readonly
+                    <textarea id="decode-output" aria-label="Texto decodificado" rows="4" readonly
                         class="w-full py-3 px-4 rounded-lg border border-neutral-600 bg-neutral-900 text-gray-300 focus:outline-none resize-none font-mono text-sm"></textarea>
                 </div>
 

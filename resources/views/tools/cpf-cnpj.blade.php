@@ -156,7 +156,7 @@
                         empresas no Brasil.</p>
                 </div>
             </div>
-            <p class="text-xs text-gray-500 mt-4">
+            <p class="text-xs text-gray-400 mt-4">
                 Os documentos gerados sao matematicamente validos, porem ficticios. Use apenas para testes e
                 desenvolvimento.
             </p>

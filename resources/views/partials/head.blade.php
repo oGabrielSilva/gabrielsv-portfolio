@@ -1,20 +1,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
+@if (config('services.google_ads.client_id'))
+    {{-- Verificação da conta AdSense: o script só carrega após consentimento,
+         então o crawler do Google confirma o site por esta meta (não rastreia). --}}
+    <meta name="google-adsense-account" content="{{ config('services.google_ads.client_id') }}">
+@endif
 
 @php
-    $pageTitle = trim(View::yieldContent('title', 'Portfolio'));
+    // @section('x', $valor) já escapa o valor; desfaz o escape (inclusive o
+    // de títulos salvos com entidades) para escapar uma única vez abaixo.
+    $plain = fn (string $s): string => \App\Support\PlainText::from($s);
+
+    $pageTitle = $plain(View::yieldContent('title', 'Desenvolvedor full stack'));
     $appName = config('app.name', 'Gabriel');
     $fullTitle = $pageTitle . ' - ' . $appName;
-    $description = trim(View::yieldContent('description', 'O laboratório de um desenvolvedor full stack em constante compilação'));
-    $canonical = trim(View::yieldContent('canonical')) ?: url()->current();
-    $ogImage = trim(View::yieldContent('og_image')) ?: asset('og-default.png');
+    $description = $plain(View::yieldContent('description', 'Gabriel Henrique da Silva, desenvolvedor full stack: projetos open source, artigos técnicos e ferramentas gratuitas para devs.'));
+    $canonical = \App\Support\CanonicalUrl::for($plain(View::yieldContent('canonical')) ?: request()->url());
+    $ogImage = $plain(View::yieldContent('og_image')) ?: asset('og-default.png');
     $ogType = trim(View::yieldContent('og_type')) ?: 'website';
+    $robots = trim(View::yieldContent('robots'));
 @endphp
 
 <title>{{ $fullTitle }}</title>
 <meta name="description" content="{{ $description }}">
 <link rel="canonical" href="{{ $canonical }}">
+@if($robots !== '')
+<meta name="robots" content="{{ $robots }}">
+@endif
 
 {{-- Open Graph --}}
 <meta property="og:site_name" content="{{ $appName }}">
@@ -55,5 +68,4 @@
 @stack('jsonld')
 @stack('extra_head')
 
-@include('partials.google-analytics')
-@include('partials.adsense')
+@include('partials.consent')

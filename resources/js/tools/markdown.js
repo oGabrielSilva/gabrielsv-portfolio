@@ -53,7 +53,7 @@ class MarkdownPreview {
     render() {
         const md = this.mdInput.value;
         if (!md.trim()) {
-            this.mdPreview.innerHTML = '<p class="text-gray-500 italic">O preview aparecerá aqui...</p>';
+            this.mdPreview.innerHTML = '<p class="text-gray-400 italic">O preview aparecerá aqui...</p>';
             return;
         }
 

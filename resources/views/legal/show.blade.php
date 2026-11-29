@@ -30,7 +30,7 @@
                 {{ $page->title }}
             </h1>
             @if($page->updated_at)
-                <p class="text-xs text-gray-500">
+                <p class="text-xs text-gray-400">
                     Atualizado em
                     <time datetime="{{ $page->updated_at->toAtomString() }}">
                         {{ $page->updated_at->translatedFormat('d \d\e F \d\e Y') }}

@@ -105,7 +105,7 @@
             </section>
         @endif
 
-        <p class="border-t border-neutral-800 pt-6 text-xs text-gray-500">
+        <p class="border-t border-neutral-800 pt-6 text-xs text-gray-400">
             Última atualização:
             <time datetime="{{ $page->updated_at->toAtomString() }}">
                 {{ $page->updated_at->translatedFormat('d \d\e F \d\e Y') }}

@@ -80,13 +80,13 @@
         <div class="bg-neutral-800/50 border border-neutral-700/50 rounded-xl overflow-hidden">
             <div class="flex items-center justify-between px-4 py-2 border-b border-neutral-700/50">
                 <span class="text-sm text-gray-400">JSON</span>
-                <div class="flex items-center gap-3 text-xs text-gray-500" id="stats">
+                <div class="flex items-center gap-3 text-xs text-gray-400" id="stats">
                     <span id="stat-keys">0 chaves</span>
                     <span id="stat-arrays">0 arrays</span>
                     <span id="stat-size">0 bytes</span>
                 </div>
             </div>
-            <textarea id="json-input"
+            <textarea id="json-input" aria-label="JSON de entrada"
                 class="w-full h-96 p-4 bg-transparent text-gray-200 font-mono text-sm resize-y focus:outline-none placeholder-gray-600"
                 placeholder='Cole seu JSON aqui... Ex: {"nome": "Gabriel", "idade": 25}'
                 spellcheck="false"></textarea>

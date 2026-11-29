@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Services\Charts\ChartData;
 use DOMDocument;
 use DOMElement;
 use DOMXPath;
@@ -17,6 +18,7 @@ class MarkupRenderer
             return (string) $html;
         }
 
+        $html = $this->demoteH1($html);
         $html = $this->normalizeWordPressCodeBlocks($html);
         // Charts saem antes do highlight: um gráfico é um <pre data-chart> e, se
         // passasse pelo highlightCodeBlocks, viraria bloco de código em vez de
@@ -25,6 +27,14 @@ class MarkupRenderer
         $html = $this->highlightCodeBlocks($html);
 
         return $this->renderCallouts($html);
+    }
+
+    /**
+     * O <h1> da página é o título do post; um <h1> no corpo vira <h2>.
+     */
+    private function demoteH1(string $html): string
+    {
+        return preg_replace('#<h1(\s[^>]*)?>(.*?)</h1>#is', '<h2$1>$2</h2>', $html);
     }
 
     /**
@@ -69,7 +79,7 @@ class MarkupRenderer
                 ? trim($node->textContent)
                 : $node->getAttribute('data-chart');
             try {
-                $chart = \App\Services\Charts\ChartData::fromJson($json);
+                $chart = ChartData::fromJson($json);
             } catch (\Throwable) {
                 $node->parentNode?->removeChild($node);
                 $changed = true;
@@ -106,7 +116,7 @@ class MarkupRenderer
                 continue;
             }
             try {
-                $chart = \App\Services\Charts\ChartData::fromJson($json);
+                $chart = ChartData::fromJson($json);
             } catch (\Throwable) {
                 // Não é gráfico: code block normal, deixa quieto.
                 continue;
@@ -132,7 +142,7 @@ class MarkupRenderer
         return $out;
     }
 
-    private function replaceWithChartFigure(DOMDocument $dom, DOMElement $node, string $json, \App\Services\Charts\ChartData $chart): void
+    private function replaceWithChartFigure(DOMDocument $dom, DOMElement $node, string $json, ChartData $chart): void
     {
         $figure = $dom->createElement('figure');
         $figure->setAttribute('class', 'chart');

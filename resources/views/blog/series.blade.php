@@ -51,7 +51,7 @@
                             @if($post->excerpt)
                                 <p class="text-sm leading-relaxed text-gray-400">{{ $post->excerpt }}</p>
                             @endif
-                            <div class="flex items-center gap-2 text-xs text-gray-500">
+                            <div class="flex items-center gap-2 text-xs text-gray-400">
                                 <span>{{ $post->reading_time ?? 1 }} min</span>
                                 @if($post->published_at)
                                     <span aria-hidden="true">·</span>

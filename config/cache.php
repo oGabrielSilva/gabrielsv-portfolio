@@ -15,7 +15,7 @@ return [
     |
     */
 
-    'default' => env('CACHE_STORE', 'database'),
+    'default' => env('CACHE_STORE', 'file'),
 
     /*
     |--------------------------------------------------------------------------
@@ -33,6 +33,14 @@ return [
     */
 
     'stores' => [
+
+        // HTML das páginas públicas (App\Support\PageCache). Store próprio para
+        // que o flush apague só ele, sem mexer no resto do cache.
+        'pages' => [
+            'driver' => env('PAGE_CACHE_DRIVER', 'file'),
+            'path' => storage_path('framework/cache/pages'),
+            'lock_path' => storage_path('framework/cache/pages'),
+        ],
 
         'array' => [
             'driver' => 'array',
@@ -113,5 +121,17 @@ return [
     */
 
     'prefix' => env('CACHE_PREFIX', Str::slug((string) env('APP_NAME', 'laravel')).'-cache-'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Serializable Classes
+    |--------------------------------------------------------------------------
+    |
+    | Laravel 13: nenhum objeto PHP é desserializado do cache (protege contra
+    | gadget chains se o APP_KEY vazar). O app só guarda arrays e escalares.
+    |
+    */
+
+    'serializable_classes' => false,
 
 ];

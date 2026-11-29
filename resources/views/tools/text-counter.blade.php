@@ -19,27 +19,27 @@
 
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             <div class="bg-neutral-800/50 border border-neutral-700/50 rounded-xl p-4">
-                <div class="text-xs text-gray-500 mb-1">Caracteres</div>
+                <div class="text-xs text-gray-400 mb-1">Caracteres</div>
                 <div id="stat-chars" class="text-2xl font-bold text-white font-mono">0</div>
             </div>
             <div class="bg-neutral-800/50 border border-neutral-700/50 rounded-xl p-4">
-                <div class="text-xs text-gray-500 mb-1">Sem espaços</div>
+                <div class="text-xs text-gray-400 mb-1">Sem espaços</div>
                 <div id="stat-chars-nospace" class="text-2xl font-bold text-white font-mono">0</div>
             </div>
             <div class="bg-neutral-800/50 border border-neutral-700/50 rounded-xl p-4">
-                <div class="text-xs text-gray-500 mb-1">Palavras</div>
+                <div class="text-xs text-gray-400 mb-1">Palavras</div>
                 <div id="stat-words" class="text-2xl font-bold text-white font-mono">0</div>
             </div>
             <div class="bg-neutral-800/50 border border-neutral-700/50 rounded-xl p-4">
-                <div class="text-xs text-gray-500 mb-1">Linhas</div>
+                <div class="text-xs text-gray-400 mb-1">Linhas</div>
                 <div id="stat-lines" class="text-2xl font-bold text-white font-mono">0</div>
             </div>
             <div class="bg-neutral-800/50 border border-neutral-700/50 rounded-xl p-4">
-                <div class="text-xs text-gray-500 mb-1">Parágrafos</div>
+                <div class="text-xs text-gray-400 mb-1">Parágrafos</div>
                 <div id="stat-paragraphs" class="text-2xl font-bold text-white font-mono">0</div>
             </div>
             <div class="bg-neutral-800/50 border border-neutral-700/50 rounded-xl p-4">
-                <div class="text-xs text-gray-500 mb-1">Leitura</div>
+                <div class="text-xs text-gray-400 mb-1">Leitura</div>
                 <div id="stat-reading" class="text-2xl font-bold text-white font-mono">0 s</div>
             </div>
         </div>
@@ -50,7 +50,7 @@
                 <div class="limit-row" data-limit="60">
                     <div class="flex justify-between text-sm mb-1">
                         <span class="text-gray-300">Título SEO</span>
-                        <span class="text-gray-500"><span class="limit-current">0</span>/60</span>
+                        <span class="text-gray-400"><span class="limit-current">0</span>/60</span>
                     </div>
                     <div class="h-1.5 bg-neutral-700 rounded-full overflow-hidden">
                         <div class="limit-bar h-full bg-bulma-primary transition-all" style="width: 0%"></div>
@@ -59,7 +59,7 @@
                 <div class="limit-row" data-limit="160">
                     <div class="flex justify-between text-sm mb-1">
                         <span class="text-gray-300">Meta description</span>
-                        <span class="text-gray-500"><span class="limit-current">0</span>/160</span>
+                        <span class="text-gray-400"><span class="limit-current">0</span>/160</span>
                     </div>
                     <div class="h-1.5 bg-neutral-700 rounded-full overflow-hidden">
                         <div class="limit-bar h-full bg-bulma-primary transition-all" style="width: 0%"></div>
@@ -68,7 +68,7 @@
                 <div class="limit-row" data-limit="280">
                     <div class="flex justify-between text-sm mb-1">
                         <span class="text-gray-300">Tweet</span>
-                        <span class="text-gray-500"><span class="limit-current">0</span>/280</span>
+                        <span class="text-gray-400"><span class="limit-current">0</span>/280</span>
                     </div>
                     <div class="h-1.5 bg-neutral-700 rounded-full overflow-hidden">
                         <div class="limit-bar h-full bg-bulma-primary transition-all" style="width: 0%"></div>

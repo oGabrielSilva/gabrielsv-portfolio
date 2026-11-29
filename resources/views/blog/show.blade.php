@@ -139,13 +139,13 @@
         {{-- Tags --}}
         @if($post->tags->isNotEmpty())
             <div class="flex flex-wrap items-center gap-2 border-t border-neutral-800 pt-6">
-                <span class="text-xs uppercase tracking-wide text-gray-500">Tags:</span>
+                <span class="text-xs uppercase tracking-wide text-gray-400">Tags:</span>
                 @foreach($post->tags as $tag)
                     <a
                         href="{{ route('blog.tag', $tag) }}"
                         class="inline-flex items-center gap-1 rounded-md bg-neutral-900 px-2 py-1 text-xs text-gray-400 transition-colors hover:bg-neutral-800 hover:text-bulma-primary"
                     >
-                        <span class="text-gray-600">#</span>{{ $tag->name }}
+                        <span class="text-gray-400">#</span>{{ $tag->name }}
                     </a>
                 @endforeach
             </div>

@@ -10,9 +10,12 @@ import "./share-copy";
 import "./back-to-top";
 import "./card-link";
 import { renderIcons } from "./lucide-icons";
+import { initConsent } from "./consent";
 
 document.addEventListener("DOMContentLoaded", () => {
     AOS.init({
+        // Sem animação de entrada para quem pede menos movimento.
+        disable: () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
         once: true,
         offset: 50,
         duration: 800,
@@ -20,6 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     renderIcons();
+    initConsent();
 
     const btn = document.getElementById("mobile-menu-btn");
     const menu = document.getElementById("mobile-menu");

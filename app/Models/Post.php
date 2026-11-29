@@ -2,12 +2,17 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\FlushesPageCache;
+use App\Support\PlainText;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Str;
 use Spatie\Feed\Feedable;
 use Spatie\Feed\FeedItem;
 use Spatie\MediaLibrary\HasMedia;
@@ -15,6 +20,8 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 
 class Post extends Model implements Feedable, HasMedia
 {
+    use FlushesPageCache;
+    use HasFactory;
     use InteractsWithMedia;
     use SoftDeletes;
 
@@ -47,9 +54,9 @@ class Post extends Model implements Feedable, HasMedia
     protected static function booted(): void
     {
         $invalidate = function (): void {
-            \Illuminate\Support\Facades\Cache::forget('site.stats.quick');
-            \Illuminate\Support\Facades\Cache::forget('site.stats.full');
-            \Illuminate\Support\Facades\Cache::forget('site.stats.top_categories.5');
+            Cache::forget('site.stats.quick');
+            Cache::forget('site.stats.full');
+            Cache::forget('site.stats.top_categories.5');
         };
         static::saved($invalidate);
         static::deleted($invalidate);
@@ -90,6 +97,15 @@ class Post extends Model implements Feedable, HasMedia
     public function scopeKind(Builder $query, string $kind): Builder
     {
         return $query->where('kind', $kind);
+    }
+
+    /**
+     * Título é texto puro: entidades coladas no console (ex.: "&lt;table&gt;")
+     * viram o caractere, e o Blade escapa na saída.
+     */
+    public function setTitleAttribute(?string $value): void
+    {
+        $this->attributes['title'] = PlainText::from((string) $value);
     }
 
     public function setBodyHtmlAttribute(?string $value): void
@@ -165,7 +181,7 @@ class Post extends Model implements Feedable, HasMedia
         return FeedItem::create()
             ->id((string) $this->id)
             ->title($this->title)
-            ->summary($this->excerpt ?? \Illuminate\Support\Str::limit(strip_tags($this->body_html ?? ''), 200))
+            ->summary($this->excerpt ?? Str::limit(strip_tags($this->body_html ?? ''), 200))
             ->updated($this->updated_at)
             ->link(route('blog.show', $this))
             ->authorName($this->author?->name ?? config('site.author.name'))

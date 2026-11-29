@@ -2,8 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth overflow-x-hidden">
 
 <head>
-    @include('partials.head')
-
+    {{-- @push antes do @include: o head imprime o @stack('jsonld'). --}}
     @push('jsonld')
         <script type="application/ld+json">
         {!! json_encode(app(\App\Services\JsonLdBuilder::class)->forPerson(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
@@ -12,9 +11,13 @@
         {!! json_encode(app(\App\Services\JsonLdBuilder::class)->forWebsite(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
         </script>
     @endpush
+
+    @include('partials.head')
+
 </head>
 
 <body class="antialiased text-gray-300 max-w-dvw overflow-x-hidden w-dvw">
+    @include('partials.skip-link', ['target' => 'top'])
 
     <header>
         <nav class="w-dvw py-4 sm:py-6 fixed top-0 z-50 bg-neutral-900/90 backdrop-blur-md border-b border-white/5">
@@ -27,6 +30,8 @@
                 <div class="hidden md:flex items-center gap-6 lg:gap-8">
                     <a href="{{ url('/#sobre') }}"
                         class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Sobre</a>
+                    <a href="{{ route('projects.index') }}"
+                        class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Projetos</a>
                     <a href="{{ url('/#servicos') }}"
                         class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Serviços</a>
                     <a href="{{ url('/#blog') }}"
@@ -45,7 +50,7 @@
                         aria-label="Abrir busca">
                         <i data-lucide="search" class="size-3"></i>
                         <span class="hidden lg:inline">Buscar</span>
-                        <kbd class="hidden font-mono text-[10px] text-gray-600 lg:inline">⌘K</kbd>
+                        <kbd class="hidden font-mono text-[10px] text-gray-400 lg:inline">⌘K</kbd>
                     </button>
                 </div>
 
@@ -63,6 +68,8 @@
                 <div class="px-4 py-4 flex flex-col gap-3">
                     <a href="{{ url('/#sobre') }}"
                         class="text-gray-300 hover:text-white transition-colors block py-1">Sobre</a>
+                    <a href="{{ route('projects.index') }}"
+                        class="text-gray-300 hover:text-white transition-colors block py-1">Projetos</a>
                     <a href="{{ url('/#servicos') }}"
                         class="text-gray-300 hover:text-white transition-colors block py-1">Serviços</a>
                     <a href="{{ url('/#blog') }}"

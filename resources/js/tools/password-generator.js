@@ -191,7 +191,7 @@ class PasswordGenerator {
 
         this.multiList.innerHTML = passwords.map((pwd, i) =>
             `<div class="flex items-center gap-2 p-2 rounded-lg bg-neutral-900/50 border border-neutral-700/50 group">
-                <span class="text-xs text-gray-500 w-6">${i + 1}.</span>
+                <span class="text-xs text-gray-400 w-6">${i + 1}.</span>
                 <span class="flex-1 font-mono text-sm text-gray-300 truncate select-all">${escapeHtml(pwd)}</span>
                 <button class="copy-single opacity-0 group-hover:opacity-100 py-1 px-2 text-xs text-gray-400 hover:text-white rounded border border-neutral-600 hover:bg-neutral-700 transition-all" data-pwd="${escapeAttr(pwd)}">
                     Copiar

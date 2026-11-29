@@ -1,5 +1,3 @@
-@props(['post'])
-
 @php
     $coverMedia = $post->getFirstMedia('cover');
     $hasCover = (bool) $coverMedia;
@@ -28,7 +26,7 @@
             >
         @else
             <div class="flex size-full items-center justify-center bg-linear-to-br from-neutral-800 to-neutral-900">
-                <span class="font-mono text-xs text-neutral-700">{{ $post->slug }}</span>
+                <span class="font-mono text-xs text-gray-400">{{ $post->slug }}</span>
             </div>
         @endif
     </div>
@@ -44,17 +42,17 @@
             </div>
         @endif
 
-        <h3 class="text-lg font-semibold leading-snug text-white transition-colors group-hover:text-bulma-primary">
+        <{{ 'h'.$headingLevel }} class="text-lg font-semibold leading-snug text-white transition-colors group-hover:text-bulma-primary">
             <a href="{{ $link }}">
                 {{ $post->title }}
             </a>
-        </h3>
+        </{{ 'h'.$headingLevel }}>
 
         <p class="text-sm leading-relaxed text-gray-400 line-clamp-2">
             {{ $excerpt }}
         </p>
 
-        <div class="mt-auto flex items-center gap-2 pt-2 text-xs text-gray-500">
+        <div class="mt-auto flex items-center gap-2 pt-2 text-xs text-gray-400">
             @if($date)
                 <time datetime="{{ $date->toAtomString() }}">{{ $date->translatedFormat('d \d\e M, Y') }}</time>
                 <span aria-hidden="true">·</span>

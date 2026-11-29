@@ -44,7 +44,7 @@
             <div>
                 <div class="flex justify-between items-center mb-2">
                     <label class="block text-sm font-medium text-gray-300">Resultado</label>
-                    <div class="flex items-center gap-2 text-xs text-gray-500">
+                    <div class="flex items-center gap-2 text-xs text-gray-400">
                         <span><span id="stat-original">0</span> linhas →
                             <span id="stat-result">0</span> únicas
                             (<span id="stat-removed" class="text-amber-400">0 removidas</span>)</span>
@@ -55,7 +55,7 @@
                         </button>
                     </div>
                 </div>
-                <textarea id="dup-output" rows="8" readonly
+                <textarea id="dup-output" aria-label="Lista sem duplicados" rows="8" readonly
                     class="w-full py-3 px-4 rounded-lg border border-neutral-600 bg-neutral-900 text-gray-300 font-mono text-sm focus:outline-none"></textarea>
             </div>
         </div>

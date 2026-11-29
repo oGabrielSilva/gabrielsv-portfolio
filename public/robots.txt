@@ -3,4 +3,4 @@ Allow: /
 Disallow: /console
 Disallow: /console/
 
-Sitemap: https://gabrielsv.com/sitemap.xml
+Sitemap: https://eu.gabrielsv.com/sitemap.xml

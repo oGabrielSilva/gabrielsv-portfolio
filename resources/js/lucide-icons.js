@@ -10,6 +10,15 @@
  */
 import {
     createIcons,
+    Send,
+    User,
+    Activity,
+    Cpu,
+    FolderGit2,
+    Languages,
+    Newspaper,
+    Package,
+    Terminal,
     AlertCircle,
     AlignLeft,
     ArrowDown,
@@ -84,6 +93,15 @@ import {
 } from "lucide";
 
 const icons = {
+    Send,
+    User,
+    Activity,
+    Cpu,
+    FolderGit2,
+    Languages,
+    Newspaper,
+    Package,
+    Terminal,
     AlertCircle,
     AlignLeft,
     ArrowDown,

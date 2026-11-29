@@ -37,9 +37,9 @@
             <div class="bg-neutral-800/50 border border-neutral-700/50 rounded-xl overflow-hidden">
                 <div class="px-4 py-2 border-b border-neutral-700/50 flex items-center justify-between">
                     <span class="text-sm text-gray-400 font-medium">Editor</span>
-                    <span class="text-xs text-gray-500" id="char-count">0 caracteres</span>
+                    <span class="text-xs text-gray-400" id="char-count">0 caracteres</span>
                 </div>
-                <textarea id="md-input"
+                <textarea id="md-input" aria-label="Markdown de entrada"
                     class="w-full h-[500px] p-4 bg-transparent text-gray-200 font-mono text-sm resize-none focus:outline-none placeholder-gray-600"
                     placeholder="Digite seu Markdown aqui..."
                     spellcheck="false"></textarea>
@@ -52,7 +52,7 @@
                 </div>
                 <div id="md-preview"
                     class="p-4 h-[500px] overflow-y-auto prose prose-invert prose-sm max-w-none prose-headings:text-white prose-p:text-gray-300 prose-a:text-bulma-primary prose-strong:text-white prose-code:text-bulma-primary prose-code:bg-neutral-700 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-pre:bg-neutral-900 prose-pre:border prose-pre:border-neutral-700 prose-blockquote:border-bulma-primary prose-blockquote:text-gray-400 prose-th:text-gray-200 prose-td:text-gray-300">
-                    <p class="text-gray-500 italic">O preview aparecerá aqui...</p>
+                    <p class="text-gray-400 italic">O preview aparecerá aqui...</p>
                 </div>
             </div>
         </div>

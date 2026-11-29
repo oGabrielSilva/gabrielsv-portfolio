@@ -118,7 +118,7 @@
                         <div class="hs-dropdown-menu transition-[opacity,margin] duration hs-dropdown-open:opacity-100 opacity-0 hidden w-full bg-neutral-800 shadow-md rounded-lg p-2 mt-2 border border-neutral-700 z-50 max-h-72 overflow-y-auto"
                             role="menu" aria-orientation="vertical">
                             @foreach($timezoneGroups as $groupLabel => $items)
-                                <p class="px-3 py-1.5 text-[10px] uppercase tracking-wider text-gray-500 font-semibold">{{ $groupLabel }}</p>
+                                <p class="px-3 py-1.5 text-[10px] uppercase tracking-wider text-gray-400 font-semibold">{{ $groupLabel }}</p>
                                 @foreach($items as $tzValue => $tzLabel)
                                     <button type="button" data-ics-dropdown="timezone" data-value="{{ $tzValue }}" data-label="{{ $tzLabel }}"
                                         class="w-full text-left py-2 px-3 rounded-lg text-sm transition-colors text-gray-300 hover:bg-neutral-700 hover:text-white">
@@ -179,7 +179,7 @@
 
             <div id="ics-recur-until-wrap" class="hidden">
                 <label for="ics-recur-until" class="block text-sm font-medium text-gray-300 mb-2">
-                    Termina em <span class="text-gray-500 font-normal">— opcional</span>
+                    Termina em <span class="text-gray-400 font-normal">— opcional</span>
                 </label>
                 <input type="date" id="ics-recur-until"
                     class="w-full py-3 px-4 rounded-lg border border-neutral-600 bg-neutral-700 text-white focus:outline-none focus:ring-2 focus:ring-bulma-primary focus:border-transparent transition-all text-sm">
@@ -226,7 +226,7 @@
                     </div>
                 </div>
                 <code id="ics-permalink" class="block py-3 px-4 bg-neutral-900 rounded-lg text-sm text-gray-300 font-mono break-all">—</code>
-                <p class="text-xs text-gray-500 mt-2">
+                <p class="text-xs text-gray-400 mt-2">
                     A URL guarda o evento no próprio link (no <code>#</code>). Quem abre vê o form preenchido e baixa o .ics.
                 </p>
             </div>
@@ -235,7 +235,7 @@
         {{-- Card 3: Por provedor (URL exposta pra dev inspecionar) --}}
         <div class="bg-neutral-800/50 border border-neutral-700/50 rounded-xl p-4 sm:p-6">
             <h2 class="text-lg font-semibold text-white mb-1">Adicionar direto no calendário</h2>
-            <p class="text-xs text-gray-500 mb-4">Cada provedor com a URL exposta — útil pra copiar manualmente, depurar ou colar em código.</p>
+            <p class="text-xs text-gray-400 mb-4">Cada provedor com a URL exposta — útil pra copiar manualmente, depurar ou colar em código.</p>
             <ul class="space-y-4" data-providers>
                 @php
                     $providers = [
@@ -282,7 +282,7 @@
                             Baixar .ics
                         </button>
                     </div>
-                    <p class="text-[11px] text-gray-500 mt-2">Apple não expõe URL pública pra criar evento na web. Baixe o <code>.ics</code> ou use o iOS/macOS.</p>
+                    <p class="text-[11px] text-gray-400 mt-2">Apple não expõe URL pública pra criar evento na web. Baixe o <code>.ics</code> ou use o iOS/macOS.</p>
                 </li>
             </ul>
         </div>
@@ -291,7 +291,7 @@
         <div class="bg-neutral-800/50 border border-neutral-700/50 rounded-xl p-4 sm:p-6 space-y-5">
             <div>
                 <h2 class="text-lg font-semibold text-white mb-1">Para desenvolvedores</h2>
-                <p class="text-xs text-gray-500">Snippets prontos pra colar em landing, e-mail HTML ou docs.</p>
+                <p class="text-xs text-gray-400">Snippets prontos pra colar em landing, e-mail HTML ou docs.</p>
             </div>
 
             <div>
@@ -316,7 +316,7 @@
                     </button>
                 </div>
                 <pre id="ics-snippet-datauri" class="block py-3 px-4 bg-neutral-950 rounded-lg text-xs text-gray-300 font-mono whitespace-pre-wrap break-all overflow-x-auto max-h-48">—</pre>
-                <p class="text-[11px] text-gray-500 mt-2">Use como <code>href</code> de um <code>&lt;a download="evento.ics"&gt;</code>. Funciona offline, sem hospedar arquivo.</p>
+                <p class="text-[11px] text-gray-400 mt-2">Use como <code>href</code> de um <code>&lt;a download="evento.ics"&gt;</code>. Funciona offline, sem hospedar arquivo.</p>
             </div>
         </div>
 

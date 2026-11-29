@@ -39,7 +39,7 @@
                                 <button type="button" data-lorem-type="{{ $typeKey }}"
                                     class="w-full flex items-center justify-between gap-x-3.5 py-2 px-3 rounded-lg text-sm transition-colors text-gray-300 hover:bg-neutral-700 hover:text-white {{ $type === $typeKey ? 'bg-bulma-primary/10 text-bulma-primary' : '' }}">
                                     <span>{{ $typeData['label'] }}</span>
-                                    <span class="text-xs text-gray-500">{{ $typeData['description'] }}</span>
+                                    <span class="text-xs text-gray-400">{{ $typeData['description'] }}</span>
                                 </button>
                             @endforeach
                         </div>
@@ -78,7 +78,7 @@
             <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-4">
                 <h2 class="text-lg font-semibold text-white">Resultado</h2>
                 <div class="flex items-center gap-2">
-                    <span class="text-sm text-gray-500" id="word-count">{{ $initialWordCount }} palavras</span>
+                    <span class="text-sm text-gray-400" id="word-count">{{ $initialWordCount }} palavras</span>
                     <button type="button" id="copy-btn"
                         class="py-2 px-3 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-neutral-600 bg-neutral-700 text-gray-300 hover:bg-neutral-600 hover:text-white transition-all">
                         <i data-lucide="copy" class="w-4 h-4"></i>

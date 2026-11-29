@@ -52,13 +52,14 @@ class LegalPagesSeeder extends Seeder
     <li>Diagnóstico de erros e desempenho técnico;</li>
     <li>Direcionamento editorial.</li>
 </ul>
-<p>Não há decisão automatizada, scoring, perfilamento individual ou compartilhamento dos dados de navegação com terceiros.</p>
+<p>Esse registro próprio não envolve decisão automatizada, scoring nem perfilamento individual, e não é compartilhado com terceiros.</p>
+<p>O <strong>Google Analytics</strong> e o <strong>Google AdSense</strong> (itens 4 e 5) têm outra base legal: o seu <strong>consentimento</strong> (art. 7º, I, LGPD). Eles só são carregados depois que você clica em "Aceitar" no aviso de cookies, e você pode retirar o consentimento a qualquer momento em "Preferências de cookies", no rodapé.</p>
 
-<h2>4. Cookies</h2>
-<p>Veja a <a href="/legal/cookies">Política de Cookies</a> para detalhes. Em resumo: usamos apenas cookies essenciais ao funcionamento. Quando o site exibe anúncios do Google AdSense, o Google define seus próprios cookies de publicidade, nos termos da política do próprio Google.</p>
+<h2>4. Cookies e Google Analytics</h2>
+<p>Veja a <a href="/legal/cookies">Política de Cookies</a> para detalhes. Em resumo: os cookies essenciais funcionam sempre. Se você aceitar, o site carrega o <strong>Google Analytics 4</strong>, que mede a audiência com IP anonimizado e cookies próprios do Google, e o <strong>Google AdSense</strong> (item 5). Se você recusar, nenhum dos dois é carregado.</p>
 
 <h2>5. Publicidade (Google AdSense)</h2>
-<p>Este site pode exibir anúncios servidos pelo Google AdSense. O Google e seus parceiros podem usar cookies e identificadores de dispositivo para:</p>
+<p>Se você aceitar os cookies, a home, o blog e as ferramentas podem exibir anúncios servidos pelo Google AdSense. O Google e seus parceiros podem usar cookies e identificadores de dispositivo para:</p>
 <ul>
     <li>Servir anúncios baseados em visitas suas a este site ou a outros sites;</li>
     <li>Medir performance dos anúncios.</li>
@@ -69,7 +70,7 @@ class LegalPagesSeeder extends Seeder
 <p>Não vendemos nem alugamos dados. Compartilhamentos restringem-se a:</p>
 <ul>
     <li><strong>Provedor de hospedagem</strong>: a infraestrutura processa requisições HTTP por necessidade técnica;</li>
-    <li><strong>Google (AdSense)</strong>: apenas quando o módulo de anúncios estiver ativo, nos termos do item 5;</li>
+    <li><strong>Google (Analytics e AdSense)</strong>: apenas se você der consentimento, nos termos dos itens 4 e 5;</li>
     <li><strong>Autoridades</strong>: somente mediante ordem judicial ou requisição legalmente fundamentada.</li>
 </ul>
 
@@ -190,11 +191,11 @@ HTML,
 </ul>
 <p>Esses cookies expiram ao fechar o navegador ou após um curto período de inatividade.</p>
 
-<h2>2. Cookies de analytics próprio</h2>
-<p><strong>Nenhum.</strong> Não usamos ferramentas de analytics de terceiros. A medição de tráfego é feita do lado do servidor, registrando dados anônimos, sem cookie e sem identificador persistente. Detalhes na <a href="/legal/privacidade">Política de Privacidade</a>.</p>
+<h2>2. Cookies de analytics (Google Analytics)</h2>
+<p>Além de um registro de visitas próprio, feito no servidor sem cookie e sem identificador persistente, o site usa o <strong>Google Analytics 4</strong> para medir audiência. Ele só é carregado <strong>se você aceitar</strong> no aviso de cookies. Com o aceite, o Google define cookies como <code>_ga</code> e <code>_ga_*</code>, e o IP é anonimizado. Detalhes na <a href="/legal/privacidade">Política de Privacidade</a>.</p>
 
 <h2>3. Cookies de publicidade (Google AdSense)</h2>
-<p>Quando o site exibe anúncios do <strong>Google AdSense</strong>, o Google e seus parceiros podem definir cookies próprios para:</p>
+<p>Também <strong>só com o seu aceite</strong>, a home, o blog e as ferramentas podem exibir anúncios do <strong>Google AdSense</strong>. O Google e seus parceiros podem então definir cookies próprios para:</p>
 <ul>
     <li>Servir anúncios relevantes;</li>
     <li>Medir performance de anúncios;</li>
@@ -209,7 +210,7 @@ HTML,
 <p>Você pode optar por não receber anúncios personalizados do Google em <a href="https://adssettings.google.com" target="_blank" rel="noopener">adssettings.google.com</a> ou via <a href="https://optout.aboutads.info/" target="_blank" rel="noopener">Digital Advertising Alliance</a>.</p>
 
 <h2>4. Como controlar cookies</h2>
-<p>Você pode, a qualquer momento:</p>
+<p>Na primeira visita, um aviso pergunta se você aceita o Google Analytics e o Google AdSense; "Aceitar" e "Recusar" têm o mesmo peso. A escolha fica salva no seu navegador e pode ser trocada a qualquer momento em <strong>"Preferências de cookies"</strong>, no rodapé de qualquer página. Além disso, você pode:</p>
 <ul>
     <li><strong>Bloquear todos os cookies</strong> nas configurações do seu navegador;</li>
     <li><strong>Aceitar apenas cookies de sessão</strong> (que são apagados ao fechar o navegador);</li>
@@ -224,8 +225,8 @@ HTML,
 </ul>
 <p>Bloquear cookies essenciais pode impedir o envio de formulários. A leitura de artigos e o uso da maioria das ferramentas continua funcionando normalmente.</p>
 
-<h2>5. Por que não exibimos banner de consentimento</h2>
-<p>Como não usamos cookies de analytics nem de marketing próprio (apenas essenciais e, quando ativo, AdSense de terceiros), entendemos que não há base que exija banner de consentimento prévio para a maior parte da navegação. Os cookies de AdSense, quando aplicáveis, são objeto da política do próprio Google.</p>
+<h2>5. Consentimento</h2>
+<p>Os cookies de analytics e de publicidade dependem do seu consentimento (art. 7º, I, LGPD). Antes do aceite, o site usa o modo de consentimento do Google com todos os sinais negados e não carrega nenhum script do Google. Se você retirar o consentimento, os scripts deixam de ser carregados a partir da página seguinte; para apagar cookies que já foram gravados, use as opções do seu navegador (item 4).</p>
 
 <h2>6. Atualizações</h2>
 <p>Esta política pode mudar se introduzirmos novos serviços ou alterarmos a forma como tratamos cookies. A versão vigente é sempre a publicada aqui, com data no topo.</p>
