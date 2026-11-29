@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Middleware\CachePublicPages;
 use App\Models\Category;
 use App\Models\Post;
 use App\Models\Tag;
 use App\Providers\AppServiceProvider;
 use App\Services\MarkupRenderer;
 use App\Services\TableOfContentsService;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -42,6 +44,7 @@ class BlogController extends Controller
         }
 
         $posts = $query->orderByDesc('published_at')->paginate(self::PER_PAGE);
+        $this->exposeLastPage($posts);
 
         $categories = $this->sidebarCategories();
 
@@ -61,6 +64,7 @@ class BlogController extends Controller
             ->with(['categories', 'tags', 'media'])
             ->orderByDesc('published_at')
             ->paginate(self::PER_PAGE);
+        $this->exposeLastPage($posts);
 
         $categories = $this->sidebarCategories();
 
@@ -84,6 +88,7 @@ class BlogController extends Controller
             ->with(['categories', 'tags', 'media'])
             ->orderByDesc('published_at')
             ->paginate(self::PER_PAGE);
+        $this->exposeLastPage($posts);
 
         $categories = $this->sidebarCategories();
 
@@ -227,5 +232,13 @@ class BlogController extends Controller
             ->withCount(['posts' => $published])
             ->orderBy('name')
             ->get();
+    }
+
+    /**
+     * Diz ao cache de páginas até onde a lista vai (ele não guarda ?page=999).
+     */
+    private function exposeLastPage(LengthAwarePaginator $posts): void
+    {
+        request()->attributes->set(CachePublicPages::LAST_PAGE_ATTRIBUTE, $posts->lastPage());
     }
 }

@@ -2,47 +2,57 @@
 
 namespace App\Support;
 
+use Illuminate\Contracts\Cache\Repository;
 use Illuminate\Support\Facades\Cache;
 
 /**
- * Guarda o HTML das páginas públicas. A invalidação troca a "versão" que
- * entra em todas as chaves, então salvar qualquer conteúdo no console
- * descarta o cache inteiro de uma vez (sem varrer arquivos).
+ * Guarda o HTML das páginas públicas num store próprio ("pages", em
+ * storage/framework/cache/pages). flush() apaga o store inteiro, então salvar
+ * conteúdo no console não deixa arquivos velhos para trás.
  */
 class PageCache
 {
     public const TOKEN_PLACEHOLDER = '__PAGE_CACHE_CSRF_TOKEN__';
 
-    private const VERSION_KEY = 'page-cache:version';
+    private const BUILD_KEY = '__build';
 
     public function __construct(private readonly int $ttlSeconds = 600) {}
 
     public function get(string $key): ?string
     {
-        $html = Cache::get($this->versioned($key));
+        $this->discardIfNewBuild();
+        $html = static::store()->get(sha1($key));
 
         return is_string($html) ? $html : null;
     }
 
     public function put(string $key, string $html): void
     {
-        Cache::put($this->versioned($key), $html, $this->ttlSeconds);
+        $this->discardIfNewBuild();
+        static::store()->put(sha1($key), $html, $this->ttlSeconds);
     }
 
     public static function flush(): void
     {
-        Cache::forever(self::VERSION_KEY, (int) Cache::get(self::VERSION_KEY, 0) + 1);
+        static::store()->flush();
+    }
+
+    private static function store(): Repository
+    {
+        return Cache::store('pages');
     }
 
     /**
-     * A chave muda quando o conteúdo é salvo (versão) ou quando sai um build
-     * novo do Vite (mtime do manifest): HTML antigo aponta para assets com
-     * hash que o deploy já apagou.
+     * Um build novo do Vite apaga os assets antigos: o HTML guardado antes
+     * dele aponta para arquivos que não existem mais.
      */
-    private function versioned(string $key): string
+    private function discardIfNewBuild(): void
     {
-        $build = @filemtime(public_path('build/manifest.json')) ?: 0;
+        $build = (string) (@filemtime(public_path('build/manifest.json')) ?: 0);
 
-        return 'page-cache:'.(int) Cache::get(self::VERSION_KEY, 0).':'.$build.':'.sha1($key);
+        if (static::store()->get(self::BUILD_KEY) !== $build) {
+            static::flush();
+            static::store()->forever(self::BUILD_KEY, $build);
+        }
     }
 }

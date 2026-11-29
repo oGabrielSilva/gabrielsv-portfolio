@@ -14,13 +14,17 @@ use Symfony\Component\HttpFoundation\Response;
  * requisições simultâneas. Servir a página pronta do cache de arquivo evita
  * abrir conexão nas visitas repetidas. Roda antes do SubstituteBindings
  * (ver bootstrap/app.php) para que nem o route-model binding consulte o banco.
+ *
+ * As chaves são limitadas para o cache não crescer sem fim: só entram
+ * `page` inteiro que exista de fato (o controller informa a última página)
+ * e `kind` da lista de config('site.kind_labels').
  */
 class CachePublicPages
 {
     public const HEADER = 'X-Page-Cache';
 
-    /** Parâmetros de query que mudam o conteúdo da página. */
-    private const VARYING_QUERY = ['page', 'kind'];
+    /** Atributo da request em que listas paginadas informam a última página. */
+    public const LAST_PAGE_ATTRIBUTE = 'page_cache.last_page';
 
     /** Parâmetros ignorados (não mudam o HTML). */
     private const IGNORED_QUERY = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid', 'ref'];
@@ -32,12 +36,13 @@ class CachePublicPages
 
     public function handle(Request $request, Closure $next): Response
     {
-        $key = $this->cacheKey($request);
+        $query = $this->cacheableQuery($request);
 
-        if ($key === null) {
+        if ($query === null) {
             return $this->mark($next($request), 'BYPASS');
         }
 
+        $key = $request->getHost().'/'.$request->path().'?'.http_build_query($query);
         $token = $request->session()->token();
 
         if (($html = $this->cache->get($key)) !== null) {
@@ -49,20 +54,25 @@ class CachePublicPages
 
         $response = $next($request);
 
-        if ($this->isCacheable($response)) {
+        if ($this->isCacheable($request, $response, $query)) {
             $this->cache->put($key, str_replace($token, PageCache::TOKEN_PLACEHOLDER, (string) $response->getContent()));
         }
 
         return $this->mark($response, 'MISS');
     }
 
-    private function cacheKey(Request $request): ?string
+    /**
+     * Query normalizada que entra na chave, ou null para não usar o cache.
+     *
+     * @return array<string, string>|null
+     */
+    private function cacheableQuery(Request $request): ?array
     {
         if (! $request->isMethod('GET') || $request->user() !== null || $request->ajax()) {
             return null;
         }
 
-        if (in_array($request->route()?->getName(), self::EXCLUDED_ROUTES, true) || $request->route() === null) {
+        if ($request->route() === null || in_array($request->route()->getName(), self::EXCLUDED_ROUTES, true)) {
             return null;
         }
 
@@ -71,17 +81,45 @@ class CachePublicPages
         }
 
         $query = collect($request->query())->except(self::IGNORED_QUERY);
-        if ($query->keys()->diff(self::VARYING_QUERY)->isNotEmpty() || $query->contains(fn ($v) => ! is_string($v))) {
+
+        if ($query->keys()->diff(['page', 'kind'])->isNotEmpty() || $query->contains(fn ($v) => ! is_string($v))) {
             return null;
         }
 
-        return $request->getHost().'/'.$request->path().'?'.http_build_query($query->sortKeys()->all());
+        // page: inteiro positivo sem zero à esquerda (até 6 dígitos); 1 = sem page.
+        if ($query->has('page')) {
+            if (! preg_match('/^[1-9]\d{0,5}$/', $query['page'])) {
+                return null;
+            }
+            if ($query['page'] === '1') {
+                $query->forget('page');
+            }
+        }
+
+        if ($query->has('kind') && ! array_key_exists($query['kind'], config('site.kind_labels', []))) {
+            return null;
+        }
+
+        return $query->sortKeys()->all();
     }
 
-    private function isCacheable(Response $response): bool
+    /**
+     * @param  array<string, string>  $query
+     */
+    private function isCacheable(Request $request, Response $response, array $query): bool
     {
-        return $response->getStatusCode() === 200
-            && str_starts_with((string) $response->headers->get('Content-Type'), 'text/html');
+        if ($response->getStatusCode() !== 200 || ! str_starts_with((string) $response->headers->get('Content-Type'), 'text/html')) {
+            return false;
+        }
+
+        // Só guarda páginas que existem: a lista paginada informa a última.
+        if (isset($query['page'])) {
+            $lastPage = $request->attributes->get(self::LAST_PAGE_ATTRIBUTE);
+
+            return is_int($lastPage) && (int) $query['page'] <= $lastPage;
+        }
+
+        return true;
     }
 
     private function mark(Response $response, string $state): Response

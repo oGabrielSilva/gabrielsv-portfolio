@@ -34,6 +34,14 @@ return [
 
     'stores' => [
 
+        // HTML das páginas públicas (App\Support\PageCache). Store próprio para
+        // que o flush apague só ele, sem mexer no resto do cache.
+        'pages' => [
+            'driver' => env('PAGE_CACHE_DRIVER', 'file'),
+            'path' => storage_path('framework/cache/pages'),
+            'lock_path' => storage_path('framework/cache/pages'),
+        ],
+
         'array' => [
             'driver' => 'array',
             'serialize' => false,
