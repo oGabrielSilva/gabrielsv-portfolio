@@ -12,7 +12,7 @@ Domínio em produção: **eu.gabrielsv.com** (Hostinger compartilhada). Admin em
 
 | Camada       | Tecnologia                                                              |
 | ------------ | ----------------------------------------------------------------------- |
-| Backend      | **Laravel 13** (PHP 8.3+, prod em PHP 8.5)                              |
+| Backend      | **Laravel 13** (PHP 8.4.1+, exigido pelo composer.lock; prod em PHP 8.5) |
 | Admin        | **Filament 5** (`/console`)                                             |
 | Frontend     | **Blade** + **Tailwind CSS v4** + **Vanilla JS** (ES modules)           |
 | Build        | **Vite 7** com `laravel-vite-plugin`                                    |
@@ -195,6 +195,7 @@ cd ~/domains/eu.gabrielsv.com/laravel && \
 
 **Importante**:
 - `public/build/` vem do repo (rodar `npm run build` e commitar). `vendor/` **não** está no git: rodar `composer install --no-dev` no servidor quando o `composer.lock` mudar. Nunca `npm install` no servidor.
+- **Assets publicados do Livewire e do Filament ficam versionados** em `public/vendor/livewire`, `public/js/filament`, `public/css/filament` e `public/fonts/filament`. Depois de **todo** `composer update` que mexa no Livewire ou no Filament, rode localmente `php artisan vendor:publish --tag=livewire:assets --force` e `php artisan filament:assets` e commite o resultado; senão o JS publicado fica numa versão diferente do PHP e o `/console` quebra.
 - `php artisan storage:link` foi feito uma vez no setup inicial.
 - Para resetar config após mexer no `.env`: `php artisan config:cache`.
 

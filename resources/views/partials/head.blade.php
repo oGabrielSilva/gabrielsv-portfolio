@@ -1,6 +1,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
+@if (config('services.google_ads.client_id'))
+    {{-- Verificação da conta AdSense: o script só carrega após consentimento,
+         então o crawler do Google confirma o site por esta meta (não rastreia). --}}
+    <meta name="google-adsense-account" content="{{ config('services.google_ads.client_id') }}">
+@endif
 
 @php
     // @section('x', $valor) já escapa o valor; desfaz o escape (inclusive o

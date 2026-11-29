@@ -86,6 +86,17 @@ class ConsentTest extends TestCase
         $this->assertStringContainsString('consentimento', $privacy);
     }
 
+    public function test_adsense_account_meta_lets_the_crawler_verify_the_site_without_the_script(): void
+    {
+        foreach (['/', '/sobre'] as $url) {
+            $this->assertStringContainsString(
+                '<meta name="google-adsense-account" content="ca-pub-1234567890">',
+                $this->get($url)->getContent(),
+                $url,
+            );
+        }
+    }
+
     public function test_ads_txt_declares_the_publisher(): void
     {
         $this->get('/ads.txt')
