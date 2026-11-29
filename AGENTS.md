@@ -179,19 +179,25 @@ Valores reais ficam **só no servidor**. Nunca commitar. Pelo menos:
 O usuário deploya manualmente via SSH:
 
 ```bash
-cd ~/domains/eu.gabrielsv.com/laravel && \
-  git pull && \
-  composer install --no-dev --optimize-autoloader && \    # quando composer.lock mudar
-  php artisan migrate --force && \                # se houver migration
-  php artisan db:seed --class=SitePagesSeeder --force && \   # se necessário (sobrescreve /sobre, /now, /uses, /contato)
-  php artisan db:seed --class=LegalPagesSeeder --force && \  # se necessário (sobrescreve /legal/*)
-  php artisan cache:clear && \                    # descarta o cache de páginas
-  php artisan view:clear && \
-  php artisan route:clear && \
-  php artisan config:cache && \
-  php artisan route:cache && \
-  php artisan view:cache
+cd ~/domains/eu.gabrielsv.com/laravel
+php artisan down
+git pull origin main
+composer install --no-dev --optimize-autoloader     # quando composer.lock mudar
+php artisan migrate --force                         # se houver migration
+php artisan db:seed --class=SitePagesSeeder --force   # se necessário (sobrescreve /sobre, /now, /uses, /contato)
+php artisan db:seed --class=LegalPagesSeeder --force  # se necessário (sobrescreve /legal/*)
+php artisan optimize:clear
+php artisan cache:clear
+php artisan cache:clear pages                       # HTML do cache de páginas
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+php artisan up
 ```
+
+Se `public_html` for uma **cópia** de `laravel/public` (e não symlink), copie os arquivos públicos antes do `up`, preservando o `index.php` adaptado: `rsync -a --exclude index.php laravel/public/ public_html/`.
+
+Conferência: `php artisan tinker --execute="echo config('cache.default').' '.config('session.driver');"` deve imprimir `file file`.
 
 **Importante**:
 - `public/build/` vem do repo (rodar `npm run build` e commitar). `vendor/` **não** está no git: rodar `composer install --no-dev` no servidor quando o `composer.lock` mudar. Nunca `npm install` no servidor.
